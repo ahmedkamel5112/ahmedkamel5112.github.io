@@ -127,6 +127,8 @@ dialog video{max-height:86vh;margin:auto}#x{position:absolute;z-index:1;top:10px
   #process{grid-template-columns:1fr 1fr}#grid{grid-template-columns:repeat(3,1fr)}
   .v{grid-template-columns:60px 1fr;gap:16px}.wave{grid-column:1/-1}
 }
+/* keep the bulb tile off the chest logo */
+@media(max-width:760px){.tile:nth-child(3){left:15%!important;top:74%!important}}
 @media(max-width:600px){
   .stage{height:480px}.stage img{height:100%}
   #roles{bottom:14px;font-size:15px}
