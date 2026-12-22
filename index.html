@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ahmed Elabd</title>
+<meta name="claude:search" content="Portfolio website of Ahmed Elabd, a videographer, video editor, content creator, media buyer and voice-over artist. Visitors see featured work, voice samples, services, delivery times and FAQ, switch between English and Arabic, and send a project brief on WhatsApp. Dark navy look with electric blue accents.">
+<meta name="description" content="Ahmed Elabd: videographer, video editor, content creator, media buyer and voice-over artist in Egypt. أحمد العبد، مصور فيديو ومونتير ومعلق صوتي.">
+<meta property="og:title" content="Ahmed Elabd | أحمد العبد">
+<meta property="og:description" content="Filming, editing, content, media buying and voice-over.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#00001e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300001e'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%2300b8ff'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="#top"><i></i><span data-t="name"></span></a>
+  <button id="menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav id="nav"></nav>
+  <button id="lang"></button>
+</div></header>
+
+<main id="top">
+<section class="stage">
+  <img src="media/portrait-rim30.webp" width="2500" height="1423" alt="Ahmed Elabd" fetchpriority="high">
+  <div id="tiles" aria-hidden="true"></div>
+  <ul id="roles"></ul>
+</section>
+
+<section class="wrap hero">
+  <div>
+    <p class="kick" data-t="kicker"></p>
+    <h1 data-t="name"></h1>
+    <p class="lead" data-t="intro"></p>
+    <p class="btns"><a class="btn" data-wa data-t="start"></a><a class="btn line" href="#work" data-t="see"></a></p>
+  </div>
+  <div id="reel"></div>
+</section>
+<div class="wrap"><dl id="stats"></dl><div id="sectors"></div></div>
+
+<section id="featured" class="wrap pad"><h2 data-t="featuredH"></h2><p class="sub" data-t="featuredP"></p><div id="feat"></div></section>
+
+<section id="voice" class="light"><div class="wrap pad"><h2 data-t="voiceH"></h2><p class="sub" data-t="voiceP"></p><div id="voices"></div></div></section>
+
+<section id="raw" class="alt"><div class="wrap pad"><h2 data-t="rawH"></h2><p class="sub" data-t="rawP"></p><div id="ba"></div></div></section>
+
+<section id="work" class="wrap pad"><h2 data-t="workH"></h2><p class="sub" data-t="workP"></p><div id="chips"></div><div id="grid"></div><p class="more"><button id="more" class="btn line"></button></p></section>
+
+<section id="workshop" class="light"><div class="wrap pad">
+  <p class="kick" data-t="ws.kick"></p><h2 data-t="ws.h"></h2><p class="sub" data-t="ws.p"></p>
+  <ul id="wsitems"></ul>
+  <div class="book">
+    <p class="price"><span data-t="ws.priceL"></span><b id="wsprice"></b></p>
+    <div><h3 data-t="ws.bookH"></h3><a class="btn" id="wsbook" target="_blank" rel="noopener" data-t="ws.book"></a></div>
+    <div><h3 data-t="ws.payH"></h3><p data-t="ws.payP"></p>
+      <p class="num"><bdi id="wsnum" dir="ltr"></bdi><button id="wscopy" aria-live="polite"></button></p>
+      <a id="wspaid" target="_blank" rel="noopener" data-t="ws.sent"></a></div>
+  </div>
+</div></section>
+
+<section id="services" class="alt"><div class="wrap pad">
+  <div class="two">
+    <div><h2 data-t="aboutH"></h2><p class="lead" data-t="aboutP"></p><h3 data-t="deliveryH"></h3><div id="delivery"></div><p id="cert"></p><p id="cv"></p></div>
+    <ul id="svc"></ul>
+  </div>
+  <h3 class="ph3" data-t="processH"></h3><ol id="process"></ol>
+</div></section>
+
+<section id="faq" class="wrap pad two"><h2 data-t="faqH"></h2><div id="qa"></div></section>
+
+<section id="contact"><div class="wrap pad two">
+  <div><h2 data-t="contactH"></h2><p class="lead" data-t="contactP"></p>
+    <a class="wa" data-wa><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8.300 18.900z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.5-2-2-1-1 .8a5 5 0 0 1-1.800-1.800l.8-1-1-2z"/></svg><span><b data-t="wa"></b><bdi id="wanum" dir="ltr"></bdi></span></a>
+    <p id="social"></p>
+  </div>
+  <form id="form">
+    <label for="fname" data-t="f.name"></label><input id="fname" autocomplete="name">
+    <label for="ftype" data-t="f.type"></label><select id="ftype"></select>
+    <label for="fbrief" data-t="f.brief"></label><textarea id="fbrief" rows="4"></textarea>
+    <a class="btn" id="send" target="_blank" rel="noopener" data-t="f.send"></a>
+    <p data-t="f.note"></p>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 <b data-t="name"></b></span><span data-t="foot"></span></div></footer>
+
+<dialog id="dlg"><button id="x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="dv"></div></dialog>
+<noscript>Ahmed Elabd, videographer and editor. WhatsApp: +20 150 101 7605. Instagram: @ahmedk.elabd</noscript>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
