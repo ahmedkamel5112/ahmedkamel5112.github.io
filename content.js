@@ -156,7 +156,7 @@ window.SITE = {
           director: ["Ad Director", "A ready-made Claude skill, in Arabic. Send a product photo and get an ad ready to film.", "See how it works"]
         }
       },
-      igContent: "Content",
+      igContent: "Tips and tutorials",
       aboutH: "One person from the shoot to the ad",
       aboutP: "I'm Ahmed Elabd, a videographer, editor, content creator, media buyer and voice-over artist in Egypt. Because I also run the ads, I film and edit with the customer in mind, not only the picture.",
       deliveryH: "Delivery time",
@@ -181,7 +181,7 @@ window.SITE = {
       ],
       contactH: "Got a video to make?",
       contactP: "Tell me what it's for and when you need it.",
-      wa: "Message me on WhatsApp", ig: "Instagram",
+      wa: "Message me on WhatsApp", igMain: "My Instagram",
       f: { name: "Your name", type: "Project type", brief: "Project details", hint: "What is the video for, and when do you need it?", send: "Send on WhatsApp", note: "WhatsApp opens with your message filled in. You press send." },
       types: ["Filming", "Editing", "Content creation", "Media buying", "Voice-over", "Full project"],
       msg: ["Hi Ahmed, I'm", "Project type:", "Details:"],
@@ -241,7 +241,7 @@ window.SITE = {
           director: ["مخرج الإعلانات", "مهارة جاهزة بتركّبها في Claude. ابعت صورة منتجك واستلم إعلان جاهز للتصوير.", "شوف بتشتغل إزاي"]
         }
       },
-      igContent: "حساب المحتوى",
+      igContent: "إنستجرام المحتوى",
       aboutH: "شخص واحد من التصوير للإعلان",
       aboutP: "أنا أحمد العبد، مصور فيديو ومونتير وكونتنت كريتور وميديا باير ومعلق صوتي في مصر. ولأني بدير الإعلانات كمان، بصوّر وبمنتج وأنا بفكر في العميل اللي هيشوف، مش في الصورة بس.",
       deliveryH: "مدة التسليم",
@@ -266,7 +266,7 @@ window.SITE = {
       ],
       contactH: "عندك فيديو عايز تعمله؟",
       contactP: "قولي الفيديو لإيه ومحتاجه إمتى.",
-      wa: "كلمني على واتساب", ig: "إنستجرام",
+      wa: "كلمني على واتساب", igMain: "إنستجرام",
       f: { name: "اسمك", type: "نوع المشروع", brief: "تفاصيل المشروع", hint: "الفيديو لإيه؟ ومحتاجه إمتى؟", send: "ابعت على واتساب", note: "واتساب هيفتح والرسالة مكتوبة، وإنت تضغط إرسال." },
       types: ["تصوير", "مونتاج", "صناعة محتوى", "ميديا باينج", "تعليق صوتي", "مشروع كامل"],
       msg: ["أهلًا أحمد، أنا", "نوع المشروع:", "التفاصيل:"],

@@ -9,6 +9,7 @@ const I = {
   ads: '<path d="M3 10v4l12 4.500v-13zM15 9.500a2.700 2.700 0 0 1 0 5M6.500 15.500l1.200 5h3l-1.200-4"/>',
   idea: '<path d="M9 17.500h6M10 21h4M8.500 14.500a6 6 0 1 1 7 0c-.6.500-.8 1.200-.8 3h-5.400c0-1.800-.2-2.500-.8-3z"/>',
   play: '<path d="M8 5l11 7-11 7z"/>', pause: '<path d="M8 5h2.500v14H8zM14 5h2.500v14H14z"/>', plus: '<path d="M12 5v14M5 12h14"/>', arrow: '<path d="M4 12h16M14 6l6 6-6 6"/>',
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/><path d="M17.200 6.800h.01"/>',
   realestate: '<path d="M4 21V8l8-5v18M12 9l8 3v9M2 21h20M8 10v1M8 14v1M16 15v1"/>',
   hotels: '<path d="M3 19V6M3 16h18v3M21 16v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.500" r="2"/>',
   food: '<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7M17 14c-3 0-3-11 0-11z"/>',
@@ -124,7 +125,10 @@ function render() {
   $('#nav').innerHTML = Object.entries(T.nav).filter(([k]) => !$('#' + k).hidden).map(([k, v]) => `<a href="#${k}">${esc(v)}</a>`).join('');
 
   $('#wanum').textContent = S.whatsappText;
-  $('#social').innerHTML = `<a href="https://www.instagram.com/${S.instagram}/" target="_blank" rel="noopener">${esc(T.ig)} <bdi dir="ltr">@${esc(S.instagram)}</bdi></a><a href="${content}" target="_blank" rel="noopener">${esc(T.igContent)} <bdi dir="ltr">@${esc(S.contentInstagram)}</bdi></a>` + (S.email ? `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>` : '');
+  const igs = [[T.igMain, S.instagram], [T.igContent, S.contentInstagram]];
+  $$('.ig').forEach(e => e.innerHTML = igs.map(([label, user]) => `<a href="https://www.instagram.com/${esc(user)}/" target="_blank" rel="noopener">${svg(I.instagram)}<span><b>${esc(label)}</b><bdi dir="ltr">@${esc(user)}</bdi></span></a>`).join(''));
+  $('#igtop').href = `https://www.instagram.com/${S.instagram}/`; $('#igtop').innerHTML = svg(I.instagram); $('#igtop').setAttribute('aria-label', T.igMain);
+  $('#social').innerHTML = S.email ? `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>` : '';
   const i = Math.max(0, $('#ftype').selectedIndex);
   $('#ftype').innerHTML = T.types.map(t => `<option>${esc(t)}</option>`).join(''); $('#ftype').selectedIndex = i;
   $('#fbrief').placeholder = T.f.hint;
