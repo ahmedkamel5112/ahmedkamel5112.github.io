@@ -130,7 +130,7 @@ window.SITE = {
       before: "Before", after: "After", beforePh: "Raw clip goes here", afterPh: "Finished clip goes here",
       workH: "All work", workP: "Pick an industry, then press a video to watch it.", all: "All", more: "Show more",
       ws: {
-        kick: "Workshop: Mobile Videography",
+        kick: "Workshop: Mobile Videography", join: "Join the workshop",
         h: "Learn to film with your phone",
         p: "A practical start for anyone who wants better video from the phone they already own.",
         items: [
@@ -215,7 +215,7 @@ window.SITE = {
       before: "قبل", after: "بعد", beforePh: "مكان الفيديو الخام", afterPh: "مكان الفيديو النهائي",
       workH: "كل الأعمال", workP: "اختار المجال، واضغط على أي فيديو عشان تشوفه.", all: "الكل", more: "اعرض أكتر",
       ws: {
-        kick: "ورك شوب Mobile Videography",
+        kick: "ورك شوب Mobile Videography", join: "اشترك في الورك شوب",
         h: "اتعلم تصوّر بموبايلك",
         p: "بداية عملية لأي حد عايز يطلّع فيديو أحسن بالموبايل اللي معاه.",
         items: [

@@ -100,11 +100,12 @@ function render() {
   $('#raw').hidden = !show && !(S.raw.before && S.raw.after);
   grid(); $('#more').textContent = T.more;
 
-  $('#workshop').hidden = !S.workshop;
+  $('#workshop').hidden = $('#wsjoin').hidden = !S.workshop;
   if (S.workshop) {
     $('#wsitems').innerHTML = T.ws.items.map(([a, b], i) => `<li><svg viewBox="0 0 200 150" aria-hidden="true">${D[i]}</svg><h3>${esc(a)}</h3><p>${esc(b)}</p></li>`).join('');
     const n = S.workshop.price.toLocaleString('en-US');
     $('#wsprice').textContent = lang === 'ar' ? `${n} ${T.ws.cur}` : `${T.ws.cur} ${n}`;
+    $('#wsjoin').innerHTML = `<span>${esc(T.ws.join)}</span><span class="cost">${esc($('#wsprice').textContent)}</span>`;
     $('#wsnum').textContent = S.workshop.instapay; $('#wscopy').textContent = T.ws.copy;
     $('#wsbook').href = wa(T.ws.msgBook); $('#wspaid').href = wa(T.ws.msgPaid);
   }
