@@ -108,6 +108,14 @@ function render() {
     $('#wsbook').href = wa(T.ws.msgBook); $('#wspaid').href = wa(T.ws.msgPaid);
   }
 
+  const content = `https://www.instagram.com/${S.contentInstagram}/`;
+  $('#follow').href = content; $('#follow').innerHTML = `${esc(T.learn.follow)} <bdi dir="ltr">@${esc(S.contentInstagram)}</bdi>`;
+  $('#res').innerHTML = S.resources.map(r => {
+    const [a, b, go] = T.learn.items[r.id], out = !r.from || Date.now() >= Date.parse(r.from);
+    const day = out ? '' : new Date(r.from).toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', timeZone: 'Africa/Cairo' });
+    return `<li><span class="cover">${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy">` : svg(I.ads)}</span><div><h3>${esc(a)}</h3><p>${esc(b)}</p>${out ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(go)}</a>` : `<small>${esc(T.learn.soon)} ${esc(day)}</small>`}</div></li>`;
+  }).join('');
+
   $('#delivery').innerHTML = T.delivery.map(([a, b, w]) => `<div class="dl"><p><b>${esc(a)}</b><span>${esc(b)}</span></p><i style="--w:${w}%"></i></div>`).join('');
   $('#cert').textContent = T.cert;
   $('#cv').innerHTML = S.cv ? `<a href="${esc(S.cv)}" target="_blank" rel="noopener">${esc(T.cv)}</a>` : '';
@@ -117,7 +125,7 @@ function render() {
   $('#nav').innerHTML = Object.entries(T.nav).filter(([k]) => !$('#' + k).hidden).map(([k, v]) => `<a href="#${k}">${esc(v)}</a>`).join('');
 
   $('#wanum').textContent = S.whatsappText;
-  $('#social').innerHTML = `<a href="https://www.instagram.com/${S.instagram}/" target="_blank" rel="noopener">${esc(T.ig)} <bdi dir="ltr">@${esc(S.instagram)}</bdi></a>` + (S.email ? `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>` : '');
+  $('#social').innerHTML = `<a href="https://www.instagram.com/${S.instagram}/" target="_blank" rel="noopener">${esc(T.ig)} <bdi dir="ltr">@${esc(S.instagram)}</bdi></a><a href="${content}" target="_blank" rel="noopener">${esc(T.igContent)} <bdi dir="ltr">@${esc(S.contentInstagram)}</bdi></a>` + (S.email ? `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>` : '');
   const i = Math.max(0, $('#ftype').selectedIndex);
   $('#ftype').innerHTML = T.types.map(t => `<option>${esc(t)}</option>`).join(''); $('#ftype').selectedIndex = i;
   $('#fbrief').placeholder = T.f.hint;

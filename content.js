@@ -13,6 +13,15 @@ window.SITE = {
   // الورك شوب: السعر بالجنيه ورقم إنستاباي. اكتب null بدل القوس كله عشان تخفي القسم.
   workshop: { price: 3000, instapay: "01501017605" },
 
+  // حساب المحتوى والحاجات اللي بتنزل عليه. قبل ميعاد from بيظهر التاريخ بس، وبعده اللينك بيشتغل لوحده.
+  // عشان حاجة تشتغل على طول امسح from بتاعها.
+  contentInstagram: "xak__v",
+  resources: [
+    { id: "shots", link: "free/30-shots.pdf", image: "media/30-shots.webp", from: "2027-01-02T20:00:00+02:00" },
+    { id: "hooks", link: "free/20-hooks.pdf", image: "media/20-hooks.webp", from: "2027-01-06T20:00:00+02:00" },
+    { id: "director", link: "ad-director/", from: "2027-01-16T20:00:00+02:00" }
+  ],
+
   showreel: { video: "media/showreel.mp4", poster: "media/showreel.jpg" },
   raw: { before: "media/before.mp4", after: "media/after.mp4" },
   // ملف MP3، و peaks هي شكل الموجة الحقيقي للصوت
@@ -96,7 +105,7 @@ window.SITE = {
   text: {
     en: {
       name: "Ahmed Elabd",
-      nav: { featured: "Featured", voice: "Voice", work: "Work", workshop: "Workshop", services: "Services", faq: "FAQ", contact: "Contact" },
+      nav: { featured: "Featured", voice: "Voice", work: "Work", workshop: "Workshop", learn: "Learn", services: "Services", faq: "FAQ", contact: "Contact" },
       other: "عربي",
       roles: ["Videographer", "Video editor", "Voice-over artist"],
       kicker: "Filming, editing, voice and ads",
@@ -138,6 +147,18 @@ window.SITE = {
         msgBook: "Hi Ahmed, I'd like to book the Mobile Videography workshop.",
         msgPaid: "Hi Ahmed, I paid for the Mobile Videography workshop by InstaPay. Here is the receipt:"
       },
+      learn: {
+        h: "Make your own ads",
+        p: "On my content account I explain how to film and write ads for your own product, in Arabic.",
+        follow: "Follow",
+        soon: "Out",
+        items: {
+          shots: ["30 shots for any product", "Free Arabic PDF. Shots you can film with your phone, no equipment.", "Open the PDF"],
+          hooks: ["20 lines to open your ad", "Free Arabic PDF. Fill in the blank with your product and film the first shot.", "Open the PDF"],
+          director: ["Ad Director", "A ready-made Claude skill, in Arabic. Send a product photo and get an ad ready to film.", "See how it works"]
+        }
+      },
+      igContent: "Content",
       aboutH: "One person from the shoot to the ad",
       aboutP: "I'm Ahmed Elabd, a videographer, editor, content creator, media buyer and voice-over artist in Egypt. Because I also run the ads, I film and edit with the customer in mind, not only the picture.",
       deliveryH: "Delivery time",
@@ -170,7 +191,7 @@ window.SITE = {
     },
     ar: {
       name: "أحمد العبد",
-      nav: { featured: "مختارات", voice: "التعليق الصوتي", work: "الأعمال", workshop: "الورك شوب", services: "الخدمات", faq: "الأسئلة", contact: "تواصل" },
+      nav: { featured: "مختارات", voice: "التعليق الصوتي", work: "الأعمال", workshop: "الورك شوب", learn: "اتعلّم", services: "الخدمات", faq: "الأسئلة", contact: "تواصل" },
       other: "English",
       roles: ["مصور فيديو", "مونتير", "معلق صوتي"],
       kicker: "تصوير ومونتاج وصوت وإعلانات",
@@ -212,6 +233,18 @@ window.SITE = {
         msgBook: "أهلًا أحمد، عايز أحجز في ورك شوب Mobile Videography.",
         msgPaid: "أهلًا أحمد، حوّلت سعر ورك شوب Mobile Videography على إنستاباي. دي صورة التحويل:"
       },
+      learn: {
+        h: "اعمل إعلانك بنفسك",
+        p: "على حساب المحتوى بشرح إزاي تصوّر وتكتب إعلانات لمنتجك.",
+        follow: "تابع",
+        soon: "ينزل",
+        items: {
+          shots: ["30 لقطة لأي منتج", "ملف PDF مجاني. لقطات تصوّرها بموبايلك ومن غير معدات.", "افتح الملف"],
+          hooks: ["20 جملة تبدأ بيها إعلانك", "ملف PDF مجاني. املا الفراغ بكلام منتجك وصوّر أول لقطة.", "افتح الملف"],
+          director: ["مخرج الإعلانات", "مهارة جاهزة بتركّبها في Claude. ابعت صورة منتجك واستلم إعلان جاهز للتصوير.", "شوف بتشتغل إزاي"]
+        }
+      },
+      igContent: "حساب المحتوى",
       aboutH: "شخص واحد من التصوير للإعلان",
       aboutP: "أنا أحمد العبد، مصور فيديو ومونتير وكونتنت كريتور وميديا باير ومعلق صوتي في مصر. ولأني بدير الإعلانات كمان، بصوّر وبمنتج وأنا بفكر في العميل اللي هيشوف، مش في الصورة بس.",
       deliveryH: "مدة التسليم",
