@@ -29,7 +29,7 @@ nav{display:flex;gap:24px}nav a{text-decoration:none;color:var(--mut);font-size:
 #lang,#menu{background:none;border:1px solid var(--line);border-radius:99px;height:44px;padding:0 18px}
 #lang{font-family:Cairo,Inter,sans-serif}#menu{display:none;padding:0 10px}
 
-.stage{position:relative;height:clamp(440px,52vw,640px);background:#00001e url(media/stage-light.webp) center top/cover;overflow:hidden}
+.stage{position:relative;height:clamp(440px,52vw,640px);background:radial-gradient(circle at calc(50% - clamp(150px,19vw,240px)) 38%,#0070ff 0,#0038ee 13%,#0010d8cc 32%,#00007b99 58%,#00001e00 88%) #00001e;overflow:hidden}
 .stage img{position:absolute;top:0;left:50%;height:112%;width:auto;max-width:none;transform:translateX(-50%)}
 .stage::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(#00001e00,var(--bg))}
 .tile{position:absolute;width:var(--s);height:var(--s);display:grid;place-items:center;border-radius:24%;color:var(--c);background:linear-gradient(145deg,var(--a),var(--b));box-shadow:inset 0 1px 0 #ffffff55,inset 0 -5px 8px #0007,0 14px 30px #000a;transform:rotate(var(--r));filter:blur(var(--f));animation:bob 6s ease-in-out infinite alternate;animation-delay:var(--d)}
