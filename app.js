@@ -111,9 +111,8 @@ function render() {
   const content = `https://www.instagram.com/${S.contentInstagram}/`;
   $('#follow').href = content; $('#follow').innerHTML = `${esc(T.learn.follow)} <bdi dir="ltr">@${esc(S.contentInstagram)}</bdi>`;
   $('#res').innerHTML = S.resources.map(r => {
-    const [a, b, go] = T.learn.items[r.id], out = !r.from || Date.now() >= Date.parse(r.from);
-    const day = out ? '' : new Date(r.from).toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', timeZone: 'Africa/Cairo' });
-    return `<li><span class="cover">${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy">` : svg(I.ads)}</span><div><h3>${esc(a)}</h3><p>${esc(b)}</p>${out ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(go)}</a>` : `<small>${esc(T.learn.soon)} ${esc(day)}</small>`}</div></li>`;
+    const [a, b, go] = T.learn.items[r.id];
+    return `<li><span class="cover">${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy">` : svg(I.ads)}</span><div><h3>${esc(a)}</h3><p>${esc(b)}</p><a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(go)}</a></div></li>`;
   }).join('');
 
   $('#delivery').innerHTML = T.delivery.map(([a, b, w]) => `<div class="dl"><p><b>${esc(a)}</b><span>${esc(b)}</span></p><i style="--w:${w}%"></i></div>`).join('');

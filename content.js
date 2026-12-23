@@ -13,13 +13,12 @@ window.SITE = {
   // الورك شوب: السعر بالجنيه ورقم إنستاباي. اكتب null بدل القوس كله عشان تخفي القسم.
   workshop: { price: 3000, instapay: "01501017605" },
 
-  // حساب المحتوى والحاجات اللي بتنزل عليه. قبل ميعاد from بيظهر التاريخ بس، وبعده اللينك بيشتغل لوحده.
-  // عشان حاجة تشتغل على طول امسح from بتاعها.
+  // حساب المحتوى والملفات المجانية والمهارة
   contentInstagram: "xak__v",
   resources: [
-    { id: "shots", link: "free/30-shots.pdf", image: "media/30-shots.webp", from: "2027-01-02T20:00:00+02:00" },
-    { id: "hooks", link: "free/20-hooks.pdf", image: "media/20-hooks.webp", from: "2027-01-06T20:00:00+02:00" },
-    { id: "director", link: "ad-director/", from: "2027-01-16T20:00:00+02:00" }
+    { id: "shots", link: "free/30-shots.pdf", image: "media/30-shots.webp" },
+    { id: "hooks", link: "free/20-hooks.pdf", image: "media/20-hooks.webp" },
+    { id: "director", link: "ad-director/" }
   ],
 
   showreel: { video: "media/showreel.mp4", poster: "media/showreel.jpg" },
@@ -151,7 +150,6 @@ window.SITE = {
         h: "Make your own ads",
         p: "On my content account I explain how to film and write ads for your own product, in Arabic.",
         follow: "Follow",
-        soon: "Out",
         items: {
           shots: ["30 shots for any product", "Free Arabic PDF. Shots you can film with your phone, no equipment.", "Open the PDF"],
           hooks: ["20 lines to open your ad", "Free Arabic PDF. Fill in the blank with your product and film the first shot.", "Open the PDF"],
@@ -237,7 +235,6 @@ window.SITE = {
         h: "اعمل إعلانك بنفسك",
         p: "على حساب المحتوى بشرح إزاي تصوّر وتكتب إعلانات لمنتجك.",
         follow: "تابع",
-        soon: "ينزل",
         items: {
           shots: ["30 لقطة لأي منتج", "ملف PDF مجاني. لقطات تصوّرها بموبايلك ومن غير معدات.", "افتح الملف"],
           hooks: ["20 جملة تبدأ بيها إعلانك", "ملف PDF مجاني. املا الفراغ بكلام منتجك وصوّر أول لقطة.", "افتح الملف"],
