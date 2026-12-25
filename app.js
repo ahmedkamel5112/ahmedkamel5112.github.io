@@ -48,7 +48,6 @@ function media(o, label, icon, ar) {
   if (o.link) return `<a class="media" href="${esc(o.link)}" target="_blank" rel="noopener" aria-label="${esc(T.watch)}"${st}>${inner}</a>`;
   return show ? `<div class="media ph"${st}>${svg(I[icon])}<span>${esc(label)}</span></div>` : '';
 }
-const clip = (src, label, icon) => src ? loop(src, src.replace('.mp4', '.jpg'), '9/16') : media({}, label, icon, '9/16');
 
 const shape = {
   documentary: i => 28 + 34 * Math.abs(Math.sin(i / 9)) + 14 * Math.sin(i * 1.700) ** 2,
@@ -96,8 +95,11 @@ function render() {
   $('#voices').innerHTML = Object.keys(S.voice).filter(k => S.voice[k] || show).map(k => { const [a, b] = T.voiceItems[k], v = S.voice[k]; return `<div class="v" data-k="${k}">${v ? '<button></button>' : `<i>${svg(I.mic)}</i>`}<div><h3>${esc(a)}</h3><p>${esc(b)}</p></div><div class="wave">${Array.from({ length: 90 }, (_, i) => `<b style="--h:${v ? v.peaks[i] : shape[k](i).toFixed(0)}%"></b>`).join('')}${v ? '' : `<span>${esc(T.voicePh)}</span>`}</div></div>`; }).join('');
   paintAudio();
 
-  $('#ba').innerHTML = `<figure>${clip(S.raw.before, T.beforePh, 'camera')}<figcaption>${esc(T.before)}</figcaption></figure>${svg(I.arrow)}<figure>${clip(S.raw.after, T.afterPh, 'cut')}<figcaption>${esc(T.after)}</figcaption></figure>`;
-  $('#raw').hidden = !show && !(S.raw.before && S.raw.after);
+  $('#ba').innerHTML = S.raw.map(r => {
+    const side = (src, label) => `<figure>${loop(src, src.replace('.mp4', '.jpg'), r.ratio)}<figcaption>${esc(label)}</figcaption></figure>`;
+    return `<article><h3>${esc(r.title[lang])}</h3><p>${esc(r.sub[lang])}</p><div class="pair${r.ratio === '16/9' ? ' wide' : ''}">${side(r.before, T.before)}${svg(I.arrow)}${side(r.after, T.after)}</div>${r.film ? `<p class="full"><button class="btn line" data-v="${videos.push(r.film) - 1}">${svg(I.play)}${esc(T.film)}</button></p>` : ''}</article>`;
+  }).join('');
+  $('#raw').hidden = !S.raw.length;
   grid(); $('#more').textContent = T.more;
 
   $('#workshop').hidden = $('#wsjoin').hidden = !S.workshop;
@@ -175,9 +177,9 @@ $('#dlg').addEventListener('close', () => { $('#dv').innerHTML = ''; if (!calm) 
 // الفيديوهات المتحركة تشتغل وهي ظاهرة بس، وقبل/بعد يبدأوا مع بعض
 const seen = new Set();
 function play() {
-  $$('main video[loop]').forEach(v => seen.has(v.closest('#ba') || v) ? v.play().catch(() => {}) : v.pause());
+  $$('main video[loop]').forEach(v => seen.has(v.closest('.pair') || v) ? v.play().catch(() => {}) : v.pause());
 }
-const eye = new IntersectionObserver(es => { es.forEach(e => { const k = e.target; if (e.isIntersecting) { seen.add(k); if (k.id === 'ba') k.querySelectorAll('video').forEach(v => v.currentTime = 0); } else seen.delete(k); }); play(); }, { threshold: .15 });
-function watch() { if (calm) return; eye.disconnect(); seen.clear(); [$('#ba'), $('#reel video')].filter(Boolean).forEach(e => eye.observe(e)); }
+const eye = new IntersectionObserver(es => { es.forEach(e => { const k = e.target; if (e.isIntersecting) { seen.add(k); if (k.classList.contains('pair')) k.querySelectorAll('video').forEach(v => v.currentTime = 0); } else seen.delete(k); }); play(); }, { threshold: .15 });
+function watch() { if (calm) return; eye.disconnect(); seen.clear(); [...$$('.pair'), $('#reel video')].filter(Boolean).forEach(e => eye.observe(e)); }
 watch();
 }

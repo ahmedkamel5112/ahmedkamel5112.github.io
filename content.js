@@ -22,7 +22,11 @@ window.SITE = {
   ],
 
   showreel: { video: "media/showreel.mp4", poster: "media/showreel.jpg" },
-  raw: { before: "media/before.mp4", after: "media/after.mp4" },
+  // أمثلة قبل وبعد. كل فيديو ليه صورة jpg بنفس الاسم، و ratio هو مقاس الفيديو.
+  raw: [
+    { title: { en: "Super Gym", ar: "Super Gym" }, sub: { en: "Boxing and grappling, with color and an x-ray effect added in the edit.", ar: "ملاكمة ومصارعة، والألوان وتأثير الأشعة اتعملوا في المونتاج." }, before: "media/gym-before.mp4", after: "media/gym-after.mp4", ratio: "16/9", film: "media/v63.mp4" },
+    { title: { en: "Dayz", ar: "Dayz" }, sub: { en: "Property shots, edited and color graded.", ar: "لقطات عقارية بعد المونتاج والألوان." }, before: "media/before.mp4", after: "media/after.mp4", ratio: "9/16" }
+  ],
   // ملف MP3، و peaks هي شكل الموجة الحقيقي للصوت
   voice: {
     documentary: { src: "media/voice-documentary.mp3", peaks: [12, 13, 12, 12, 60, 73, 12, 50, 71, 69, 39, 18, 92, 71, 72, 30, 14, 81, 62, 76, 66, 27, 37, 82, 70, 72, 73, 57, 22, 14, 64, 62, 68, 46, 14, 61, 65, 23, 71, 71, 66, 66, 66, 20, 51, 78, 58, 74, 66, 61, 19, 36, 83, 56, 74, 51, 65, 71, 63, 63, 59, 69, 64, 62, 20, 58, 81, 58, 46, 63, 52, 59, 66, 52, 41, 71, 63, 60, 61, 22, 70, 61, 68, 44, 48, 43, 54, 72, 98, 50] },
@@ -46,6 +50,7 @@ window.SITE = {
     { id: "v22", cat: "realestate", title: { en: "Dayz", ar: "Dayz" }, sub: { en: "North Coast project ad", ar: "إعلان مشروع في الساحل الشمالي" } },
     { id: "v3", cat: "food", title: { en: "Hossni", ar: "حسني" }, sub: { en: "A tray straight from the oven", ar: "صينية من الفرن" } },
     { id: "v28", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "A tour of the place", ar: "جولة في المكان" } },
+    { id: "v63", cat: "gym", title: { en: "Super Gym", ar: "Super Gym" }, sub: { en: "Gym promo film", ar: "فيديو إعلاني للجيم" } },
     { id: "v1", cat: "gym", title: { en: "Gym workout", ar: "تمرين في الجيم" }, sub: { en: "Training film", ar: "فيديو تدريب" } },
     { id: "v10", cat: "food", title: { en: "Retro", ar: "Retro" }, sub: { en: "Seafood pasta", ar: "باستا سي فود" } },
     { id: "v60", cat: "industry", title: { en: "El Ola Steel Group", ar: "مجموعة العلا للصلب" }, sub: { en: "Factory film", ar: "فيلم المصنع" } },
@@ -126,8 +131,8 @@ window.SITE = {
       voiceItems: { documentary: ["Documentary", "Calm, steady narration that carries a long story."], ad: ["Advertising", "Quick and warm, with the offer landing clearly."], news: ["News", "Even pace, clear words, no decoration."] },
       play: "Play", pause: "Pause", voicePh: "Sample goes here",
       rawH: "From raw footage to a finished video",
-      rawP: "The same shots from the Dayz project, straight from the camera and after the edit and color.",
-      before: "Before", after: "After", beforePh: "Raw clip goes here", afterPh: "Finished clip goes here",
+      rawP: "The same shots, straight from the camera and after the edit.", film: "Watch the full film",
+      before: "Before", after: "After",
       workH: "All work", workP: "Pick an industry, then press a video to watch it.", all: "All", more: "Show more",
       ws: {
         kick: "Workshop: Mobile Videography", join: "Join the workshop",
@@ -211,8 +216,8 @@ window.SITE = {
       voiceItems: { documentary: ["وثائقي", "سرد هادي وثابت يشيل حكاية طويلة."], ad: ["إعلاني", "سريع ودافي، والعرض يوصل بوضوح."], news: ["إخباري", "إيقاع ثابت وكلام واضح من غير زيادات."] },
       play: "تشغيل", pause: "إيقاف", voicePh: "مكان العينة",
       rawH: "من الخام للفيديو النهائي",
-      rawP: "نفس اللقطات من مشروع Dayz، زي ما طلعت من الكاميرا وبعد المونتاج والألوان.",
-      before: "قبل", after: "بعد", beforePh: "مكان الفيديو الخام", afterPh: "مكان الفيديو النهائي",
+      rawP: "نفس اللقطات، زي ما طلعت من الكاميرا وبعد المونتاج.", film: "شوف الفيديو كامل",
+      before: "قبل", after: "بعد",
       workH: "كل الأعمال", workP: "اختار المجال، واضغط على أي فيديو عشان تشوفه.", all: "الكل", more: "اعرض أكتر",
       ws: {
         kick: "ورك شوب Mobile Videography", join: "اشترك في الورك شوب",
