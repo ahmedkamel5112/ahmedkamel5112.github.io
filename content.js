@@ -43,10 +43,16 @@ window.SITE = {
   // القسم المختار: كل صف فيه أرقام الفيديوهات اللي تظهر جنب بعض
   featured: [
     { cat: "realestate", items: ["v22", "v21", "v20", "v18"] },
+    { cat: "fashion",    items: ["v64", "v65", "v66", "v67"] },
     { cat: "food",       items: ["v3", "v7", "v8", "v6"] },
     { cat: "industry",   items: ["v60"] }
   ],
+  // جلسات التصوير: الصور بتتعرض جنب بعض بالترتيب
+  photos: [
+    { title: { en: "VZN", ar: "VZN" }, sub: { en: "A clothing photoshoot, joined into one four-slide post that you swipe through.", ar: "جلسة تصوير ملابس، متجمعة في بوست واحد من 4 صور ماشيين ورا بعض." }, items: ["media/vzn-1.webp", "media/vzn-2.webp", "media/vzn-3.webp", "media/vzn-4.webp"] }
+  ],
   work: [
+    { id: "v64", cat: "fashion", title: { en: "SWAG", ar: "SWAG" }, sub: { en: "Collection details", ar: "تفاصيل الكوليكشن" } },
     { id: "v22", cat: "realestate", title: { en: "Dayz", ar: "Dayz" }, sub: { en: "North Coast project ad", ar: "إعلان مشروع في الساحل الشمالي" } },
     { id: "v3", cat: "food", title: { en: "Hossni", ar: "حسني" }, sub: { en: "A tray straight from the oven", ar: "صينية من الفرن" } },
     { id: "v28", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "A tour of the place", ar: "جولة في المكان" } },
@@ -60,6 +66,10 @@ window.SITE = {
     { id: "v13", cat: "food", title: { en: "Retro", ar: "Retro" }, sub: { en: "Match day ad", ar: "إعلان يوم الماتش" } },
     { id: "v37", cat: "food", title: { en: "Triple Seven", ar: "Triple Seven" }, sub: { en: "Iced latte break", ar: "بريك آيس لاتيه" } },
     { id: "v23", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "Grand opening", ar: "الافتتاح الكبير" } },
+    { id: "v65", cat: "fashion", title: { en: "SWAG", ar: "SWAG" }, sub: { en: "Sweater and sweatpants look", ar: "لوك السويتر والبنطلون" } },
+    { id: "v66", cat: "fashion", title: { en: "SWAG", ar: "SWAG" }, sub: { en: "Studio film in purple light", ar: "فيديو استوديو بإضاءة بنفسجي" } },
+    { id: "v67", cat: "fashion", title: { en: "SWAG", ar: "SWAG" }, sub: { en: "One look after another", ar: "لوك ورا لوك" } },
+    { id: "v68", cat: "fashion", title: { en: "SWAG", ar: "SWAG" }, sub: { en: "Launch teaser", ar: "تيزر الإطلاق" } },
     { id: "v36", cat: "food", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "Sushi, step by step", ar: "السوشي خطوة بخطوة" } },
     { id: "v20", cat: "realestate", title: { en: "Porto Alamein", ar: "بورتو علمين" }, sub: { en: "Project ad", ar: "إعلان المشروع" } },
     { id: "v7", cat: "food", title: { en: "Hossni", ar: "حسني" }, sub: { en: "Charcoal grills", ar: "مشويات على الفحم" } },
@@ -99,6 +109,7 @@ window.SITE = {
     realestate: { en: "Real estate", ar: "عقارات" },
     hotels:     { en: "Hotels", ar: "فنادق" },
     food:       { en: "Restaurants & cafés", ar: "مطاعم وكافيهات" },
+    fashion:    { en: "Fashion", ar: "ملابس" },
     fabrics:    { en: "Fabrics", ar: "أقمشة" },
     perfume:    { en: "Perfume", ar: "برفيوم" },
     gym:        { en: "Gyms", ar: "جيم" },
@@ -116,16 +127,17 @@ window.SITE = {
       intro: "I film it, cut it, voice it and run the ads behind it. Six years marketing for real-estate brokers and developers in Egypt, plus work for restaurants, fabric and perfume brands, gyms and hotels.",
       start: "Start on WhatsApp", see: "See the work",
       reel: "Showreel", reelPh: "Your showreel goes here",
-      stats: [["6", "years in real-estate marketing"], ["8", "industries"], ["5", "skills, one person"], ["Same day", "fastest delivery"]],
+      stats: [["6", "years in real-estate marketing"], ["9", "industries"], ["5", "skills, one person"], ["Same day", "fastest delivery"]],
       sectors: "Industries I've worked in", clients: "Clients",
       featuredH: "Featured projects",
-      featuredP: "Property on the North Coast, a grill house in Cairo and a steel factory.",
+      featuredP: "Property on the North Coast, a clothing launch, a grill house in Cairo and a steel factory.",
       featuredItems: {
         realestate: ["Brokers and developers", "The field I know best. Six years of marketing for brokerage and property development companies in Egypt."],
+        fashion: ["SWAG", "Studio films for a clothing brand: the fit, the prints and the fabric up close."],
         industry: ["El Ola Steel Group", "A film inside the factory: the machines, the steel and the people who run them."],
         food: ["Hossni restaurant", "Fire, trays and clay pots, filmed close enough to smell."]
       },
-      watch: "Watch the video", videoPh: "Project video goes here",
+      photoTag: "Photography", openPhoto: "Open photo", watch: "Watch the video", videoPh: "Project video goes here",
       voiceH: "A voice for the story",
       voiceP: "I record the voice-over too, so the read and the edit fit each other from the start.",
       voiceItems: { documentary: ["Documentary", "Calm, steady narration that carries a long story."], ad: ["Advertising", "Quick and warm, with the offer landing clearly."], news: ["News", "Even pace, clear words, no decoration."] },
@@ -180,7 +192,7 @@ window.SITE = {
       faq: [
         ["How long does a video take?", "It depends on the project: the same day or within 3 days. Large projects take 5 days."],
         ["Can you film and edit the same project?", "Yes. I can film, edit, record the voice-over and run the ads, or do only the part you need."],
-        ["Which industries have you worked in?", "Mostly real estate, with brokers and developers. Also restaurants, cafés, fabrics, perfume, gyms, hotels, leisure venues and industry."],
+        ["Which industries have you worked in?", "Mostly real estate, with brokers and developers. Also restaurants, cafés, fashion, fabrics, perfume, gyms, hotels, leisure venues and industry."],
         ["What kind of voice-over do you do?", "Documentary, advertising and news."],
         ["How much does it cost?", "It depends on the project. Send me the details on WhatsApp and I'll reply with a price."]
       ],
@@ -201,16 +213,17 @@ window.SITE = {
       intro: "بصوّر الفيديو، وبمنتجه، وبسجّل صوته، وبدير إعلاناته. 6 سنين خبرة في التسويق لشركات البروكر والتطوير العقاري في مصر، وشغل مع مطاعم وكافيهات وبراندات أقمشة وبرفيوم وجيمات وفنادق.",
       start: "ابدأ على واتساب", see: "شوف الأعمال",
       reel: "الشوريل", reelPh: "مكان الشوريل بتاعك",
-      stats: [["6", "سنين في التسويق العقاري"], ["8", "مجالات مختلفة"], ["5", "مهارات عند شخص واحد"], ["نفس اليوم", "أسرع تسليم"]],
+      stats: [["6", "سنين في التسويق العقاري"], ["9", "مجالات مختلفة"], ["5", "مهارات عند شخص واحد"], ["نفس اليوم", "أسرع تسليم"]],
       sectors: "مجالات اشتغلت فيها", clients: "عملاء",
       featuredH: "أعمال مختارة",
-      featuredP: "عقارات في الساحل الشمالي، ومطعم مشويات في مصر الجديدة، ومصنع صلب.",
+      featuredP: "عقارات في الساحل الشمالي، وإطلاق براند ملابس، ومطعم مشويات في مصر الجديدة، ومصنع صلب.",
       featuredItems: {
         realestate: ["شركات البروكر والتطوير العقاري", "أكتر مجال أعرفه. 6 سنين تسويق لشركات البروكر والتطوير العقاري في مصر."],
+        fashion: ["SWAG", "فيديوهات استوديو لبراند ملابس: القصّة والرسومات والخامة من قريب."],
         industry: ["مجموعة العلا للصلب", "فيلم من جوه المصنع: المكن والصلب والناس اللي بتشغّله."],
         food: ["مطعم حسني", "نار وصواني وطواجن، متصورين من قريب لدرجة إنك تشم الريحة."]
       },
-      watch: "شاهد الفيديو", videoPh: "مكان فيديو المشروع",
+      photoTag: "تصوير فوتوغرافي", openPhoto: "افتح الصورة", watch: "شاهد الفيديو", videoPh: "مكان فيديو المشروع",
       voiceH: "صوت يليق بالحكاية",
       voiceP: "بسجّل التعليق الصوتي بنفسي، فالصوت والمونتاج ماشيين مع بعض من البداية.",
       voiceItems: { documentary: ["وثائقي", "سرد هادي وثابت يشيل حكاية طويلة."], ad: ["إعلاني", "سريع ودافي، والعرض يوصل بوضوح."], news: ["إخباري", "إيقاع ثابت وكلام واضح من غير زيادات."] },
@@ -265,7 +278,7 @@ window.SITE = {
       faq: [
         ["الفيديو بياخد وقت قد إيه؟", "على حسب المشروع: في نفس اليوم أو خلال 3 أيام. والمشاريع الكبيرة 5 أيام."],
         ["ينفع تصوّر وتمنتج نفس المشروع؟", "أيوه. ممكن أصوّر وأمنتج وأسجّل الصوت وأدير الإعلانات، أو أعمل الجزء اللي محتاجه بس."],
-        ["اشتغلت في مجالات إيه؟", "أكتر شغلي في العقارات مع شركات البروكر والتطوير. وكمان مطاعم وكافيهات وأقمشة وبرفيوم وجيمات وفنادق وأماكن ترفيه ومصانع."],
+        ["اشتغلت في مجالات إيه؟", "أكتر شغلي في العقارات مع شركات البروكر والتطوير. وكمان مطاعم وكافيهات وملابس وأقمشة وبرفيوم وجيمات وفنادق وأماكن ترفيه ومصانع."],
         ["بتقدم أنواع تعليق صوتي إيه؟", "وثائقي وإعلاني وإخباري."],
         ["السعر كام؟", "على حسب المشروع. ابعتلي التفاصيل على واتساب وأرد عليك بالسعر."]
       ],

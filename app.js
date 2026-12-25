@@ -92,6 +92,8 @@ function render() {
 
   $('#feat').innerHTML = S.featured.map(f => { const [a, b] = T.featuredItems[f.cat], one = f.items.length === 1; return `<article class="fi"><div class="strip">${f.items.map(id => media(clipOf(id), '', f.cat, one ? '16/9' : '9/16')).join('')}</div><div><small>${esc(S.cats[f.cat][lang])}</small><h3>${esc(a)}</h3><p>${esc(b)}</p></div></article>`; }).join('');
 
+  $('#photos').innerHTML = S.photos.map(s => `<article class="shoot"><small>${esc(T.photoTag)}</small><h3>${esc(s.title[lang])}</h3><p>${esc(s.sub[lang])}</p><div class="slides" dir="ltr">${s.items.map((src, i) => `<button data-photo="${esc(src)}" aria-label="${esc(T.openPhoto)} ${i + 1}"><img src="${esc(src)}" alt="${esc(s.title[lang])} ${i + 1}" width="1080" height="1350" loading="lazy"></button>`).join('')}</div></article>`).join('');
+
   $('#voices').innerHTML = Object.keys(S.voice).filter(k => S.voice[k] || show).map(k => { const [a, b] = T.voiceItems[k], v = S.voice[k]; return `<div class="v" data-k="${k}">${v ? '<button></button>' : `<i>${svg(I.mic)}</i>`}<div><h3>${esc(a)}</h3><p>${esc(b)}</p></div><div class="wave">${Array.from({ length: 90 }, (_, i) => `<b style="--h:${v ? v.peaks[i] : shape[k](i).toFixed(0)}%"></b>`).join('')}${v ? '' : `<span>${esc(T.voicePh)}</span>`}</div></div>`; }).join('');
   paintAudio();
 
@@ -170,6 +172,10 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-v]'); if (!b) return;
   audio.pause();
   $('#dv').innerHTML = `<video src="${esc(videos[b.dataset.v])}" controls autoplay playsinline></video>`; $('#dlg').showModal(); $$('main video').forEach(v => v.pause());
+});
+$('#photos').addEventListener('click', e => {
+  const b = e.target.closest('[data-photo]'); if (!b) return;
+  $('#dv').innerHTML = `<img src="${esc(b.dataset.photo)}" alt="">`; $('#dlg').showModal();
 });
 $('#x').addEventListener('click', () => $('#dlg').close());
 $('#dlg').addEventListener('click', e => { if (e.target === $('#dlg')) $('#dlg').close(); });
