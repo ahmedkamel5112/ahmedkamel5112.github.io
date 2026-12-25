@@ -1,4 +1,5 @@
 // كل كلام الموقع وشغلك هنا. All site text and work lives in this file.
+// en إنجليزي، ar عربي، tr تركي. أي اسم من غير tr بيظهر بالإنجليزي في النسخة التركية.
 // لما تجهز فيديو: حط الملف في فولدر media واكتب مساره هنا.
 window.SITE = {
   // true: الأماكن الفاضية بتظهر للمعاينة. false: بتختفي وقت النشر.
@@ -24,8 +25,8 @@ window.SITE = {
   showreel: { video: "media/showreel.mp4", poster: "media/showreel.jpg" },
   // أمثلة قبل وبعد. كل فيديو ليه صورة jpg بنفس الاسم، و ratio هو مقاس الفيديو.
   raw: [
-    { title: { en: "Super Gym", ar: "Super Gym" }, sub: { en: "Boxing and grappling, with color and an x-ray effect added in the edit.", ar: "ملاكمة ومصارعة، والألوان وتأثير الأشعة اتعملوا في المونتاج." }, before: "media/gym-before.mp4", after: "media/gym-after.mp4", ratio: "16/9", film: "media/v63.mp4" },
-    { title: { en: "Dayz", ar: "Dayz" }, sub: { en: "Property shots, edited and color graded.", ar: "لقطات عقارية بعد المونتاج والألوان." }, before: "media/before.mp4", after: "media/after.mp4", ratio: "9/16" }
+    { title: { en: "Super Gym", ar: "Super Gym" }, sub: { en: "Boxing and grappling, with color and an x-ray effect added in the edit.", ar: "ملاكمة ومصارعة، والألوان وتأثير الأشعة اتعملوا في المونتاج.", tr: "Boks ve güreş. Renkler ve röntgen efekti kurguda eklendi." }, before: "media/gym-before.mp4", after: "media/gym-after.mp4", ratio: "16/9", film: "media/v63.mp4" },
+    { title: { en: "Dayz", ar: "Dayz" }, sub: { en: "Property shots, edited and color graded.", ar: "لقطات عقارية بعد المونتاج والألوان.", tr: "Kurgusu ve renk düzenlemesi yapılmış emlak çekimleri." }, before: "media/before.mp4", after: "media/after.mp4", ratio: "9/16" }
   ],
   // ملف MP3، و peaks هي شكل الموجة الحقيقي للصوت
   voice: {
@@ -36,7 +37,7 @@ window.SITE = {
   clients: [
     { en: "Hossni", ar: "حسني" }, { en: "Retro", ar: "Retro" }, { en: "Rubix Park", ar: "Rubix Park" },
     { en: "Kamona", ar: "كمنة" }, { en: "Triple Seven", ar: "Triple Seven" }, { en: "El Ola Steel Group", ar: "مجموعة العلا للصلب" },
-    { en: "Kader Factory", ar: "مصنع قادر" }
+    { en: "Kader Factory", ar: "مصنع قادر", tr: "Kader Fabrikası" }
   ],
 
   // كل فيديو هنا ليه ملفين في media: الفيديو id.mp4 وصورته id.jpg
@@ -49,79 +50,79 @@ window.SITE = {
   ],
   // جلسات التصوير: الصور بتتعرض جنب بعض بالترتيب
   photos: [
-    { title: { en: "VZN", ar: "VZN" }, sub: { en: "A clothing photoshoot, joined into one four-slide post that you swipe through.", ar: "جلسة تصوير ملابس، متجمعة في بوست واحد من 4 صور ماشيين ورا بعض." }, items: ["media/vzn-1.webp", "media/vzn-2.webp", "media/vzn-3.webp", "media/vzn-4.webp"] }
+    { title: { en: "VZN", ar: "VZN" }, sub: { en: "A clothing photoshoot, joined into one four-slide post that you swipe through.", ar: "جلسة تصوير ملابس، متجمعة في بوست واحد من 4 صور ماشيين ورا بعض.", tr: "Kaydırarak izlenen, dört kareyi birleştiren tek gönderilik bir giyim çekimi." }, items: ["media/vzn-1.webp", "media/vzn-2.webp", "media/vzn-3.webp", "media/vzn-4.webp"] }
   ],
   work: [
-    { id: "v64", cat: "fashion", title: { en: "SWAG", ar: "SWAG" }, sub: { en: "Collection details", ar: "تفاصيل الكوليكشن" } },
-    { id: "v22", cat: "realestate", title: { en: "Dayz", ar: "Dayz" }, sub: { en: "North Coast project ad", ar: "إعلان مشروع في الساحل الشمالي" } },
-    { id: "v3", cat: "food", title: { en: "Hossni", ar: "حسني" }, sub: { en: "A tray straight from the oven", ar: "صينية من الفرن" } },
-    { id: "v28", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "A tour of the place", ar: "جولة في المكان" } },
-    { id: "v63", cat: "gym", title: { en: "Super Gym", ar: "Super Gym" }, sub: { en: "Gym promo film", ar: "فيديو إعلاني للجيم" } },
-    { id: "v1", cat: "gym", title: { en: "Gym workout", ar: "تمرين في الجيم" }, sub: { en: "Training film", ar: "فيديو تدريب" } },
-    { id: "v10", cat: "food", title: { en: "Retro", ar: "Retro" }, sub: { en: "Seafood pasta", ar: "باستا سي فود" } },
-    { id: "v60", cat: "industry", title: { en: "El Ola Steel Group", ar: "مجموعة العلا للصلب" }, sub: { en: "Factory film", ar: "فيلم المصنع" } },
-    { id: "v62", cat: "industry", title: { en: "Kader Factory", ar: "مصنع قادر" }, sub: { en: "History film with motion graphics", ar: "فيلم تاريخ المصنع بالموشن جرافيك" } },
-    { id: "v40", cat: "food", title: { en: "Kamona", ar: "كمنة" }, sub: { en: "A grill dinner", ar: "عشا مشويات" } },
-    { id: "v21", cat: "realestate", title: { en: "Q Bay", ar: "Q Bay" }, sub: { en: "North Coast chalets", ar: "شاليهات في الساحل الشمالي" } },
-    { id: "v13", cat: "food", title: { en: "Retro", ar: "Retro" }, sub: { en: "Match day ad", ar: "إعلان يوم الماتش" } },
-    { id: "v37", cat: "food", title: { en: "Triple Seven", ar: "Triple Seven" }, sub: { en: "Iced latte break", ar: "بريك آيس لاتيه" } },
-    { id: "v23", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "Grand opening", ar: "الافتتاح الكبير" } },
-    { id: "v65", cat: "fashion", title: { en: "SWAG", ar: "SWAG" }, sub: { en: "Sweater and sweatpants look", ar: "لوك السويتر والبنطلون" } },
-    { id: "v66", cat: "fashion", title: { en: "SWAG", ar: "SWAG" }, sub: { en: "Studio film in purple light", ar: "فيديو استوديو بإضاءة بنفسجي" } },
-    { id: "v67", cat: "fashion", title: { en: "SWAG", ar: "SWAG" }, sub: { en: "One look after another", ar: "لوك ورا لوك" } },
-    { id: "v68", cat: "fashion", title: { en: "SWAG", ar: "SWAG" }, sub: { en: "Launch teaser", ar: "تيزر الإطلاق" } },
-    { id: "v36", cat: "food", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "Sushi, step by step", ar: "السوشي خطوة بخطوة" } },
-    { id: "v20", cat: "realestate", title: { en: "Porto Alamein", ar: "بورتو علمين" }, sub: { en: "Project ad", ar: "إعلان المشروع" } },
-    { id: "v7", cat: "food", title: { en: "Hossni", ar: "حسني" }, sub: { en: "Charcoal grills", ar: "مشويات على الفحم" } },
-    { id: "v24", cat: "food", title: { en: "Kcal's", ar: "Kcal's" }, sub: { en: "Burger film", ar: "فيديو البرجر" } },
-    { id: "v29", cat: "food", title: { en: "Takhyal", ar: "Takhyal" }, sub: { en: "Specialty coffee", ar: "قهوة مختصة" } },
-    { id: "v15", cat: "food", title: { en: "Retro", ar: "Retro" }, sub: { en: "Our happy place", ar: "إعلان البرجر" } },
-    { id: "v31", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "Lunch in the park", ar: "غدا في البارك" } },
-    { id: "v18", cat: "realestate", title: { en: "North Coast", ar: "الساحل الشمالي" }, sub: { en: "Project ad near New Alamein", ar: "إعلان مشروع قريب من العلمين" } },
-    { id: "v8", cat: "food", title: { en: "Hossni", ar: "حسني" }, sub: { en: "Clay pot with meat", ar: "طاجن باللحمة" } },
-    { id: "v42", cat: "food", title: { en: "Kamona", ar: "كمنة" }, sub: { en: "Dinner for two", ar: "عشا مع الصحاب" } },
-    { id: "v38", cat: "food", title: { en: "Triple Seven", ar: "Triple Seven" }, sub: { en: "Summer essentials", ar: "مشروبات الصيف" } },
-    { id: "v2", cat: "gym", title: { en: "Gym workout", ar: "تمرين في الجيم" }, sub: { en: "One more rep", ar: "عدة كمان" } },
-    { id: "v27", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "Billboard campaign", ar: "حملة إعلانات الطرق" } },
-    { id: "v12", cat: "food", title: { en: "Retro", ar: "Retro" }, sub: { en: "Lemon chicken", ar: "تشيكن ليمون" } },
-    { id: "v17", cat: "realestate", title: { en: "Beachfront resort", ar: "منتجع على البحر" }, sub: { en: "Two-presenter ad", ar: "إعلان بمقدمين اتنين" } },
-    { id: "v26", cat: "food", title: { en: "Pamo", ar: "Pamo" }, sub: { en: "Lunch at Pamo", ar: "غدا في Pamo" } },
-    { id: "v6", cat: "food", title: { en: "Hossni", ar: "حسني" }, sub: { en: "Baked pasta", ar: "طاجن مكرونة" } },
-    { id: "v11", cat: "food", title: { en: "Retro", ar: "Retro" }, sub: { en: "Pizza ad", ar: "إعلان البيتزا" } },
-    { id: "v30", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "Opening night concert", ar: "حفلة ليلة الافتتاح" } },
-    { id: "v41", cat: "food", title: { en: "Kamona", ar: "كمنة" }, sub: { en: "The full table", ar: "السفرة كاملة" } },
-    { id: "v19", cat: "realestate", title: { en: "Smouha", ar: "سموحة" }, sub: { en: "Talking-head ad", ar: "إعلان بمتحدث" } },
+    { id: "v64", cat: "fashion", title: { en: "SWAG", ar: "SWAG" }, sub: { en: "Collection details", ar: "تفاصيل الكوليكشن", tr: "Koleksiyon detayları" } },
+    { id: "v22", cat: "realestate", title: { en: "Dayz", ar: "Dayz" }, sub: { en: "North Coast project ad", ar: "إعلان مشروع في الساحل الشمالي", tr: "Kuzey Sahili'nde proje reklamı" } },
+    { id: "v3", cat: "food", title: { en: "Hossni", ar: "حسني" }, sub: { en: "A tray straight from the oven", ar: "صينية من الفرن", tr: "Fırından yeni çıkmış bir tepsi" } },
+    { id: "v28", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "A tour of the place", ar: "جولة في المكان", tr: "Mekân turu" } },
+    { id: "v63", cat: "gym", title: { en: "Super Gym", ar: "Super Gym" }, sub: { en: "Gym promo film", ar: "فيديو إعلاني للجيم", tr: "Spor salonu tanıtım filmi" } },
+    { id: "v1", cat: "gym", title: { en: "Gym workout", ar: "تمرين في الجيم", tr: "Spor salonunda antrenman" }, sub: { en: "Training film", ar: "فيديو تدريب", tr: "Antrenman filmi" } },
+    { id: "v10", cat: "food", title: { en: "Retro", ar: "Retro" }, sub: { en: "Seafood pasta", ar: "باستا سي فود", tr: "Deniz ürünlü makarna" } },
+    { id: "v60", cat: "industry", title: { en: "El Ola Steel Group", ar: "مجموعة العلا للصلب" }, sub: { en: "Factory film", ar: "فيلم المصنع", tr: "Fabrika filmi" } },
+    { id: "v62", cat: "industry", title: { en: "Kader Factory", ar: "مصنع قادر", tr: "Kader Fabrikası" }, sub: { en: "History film with motion graphics", ar: "فيلم تاريخ المصنع بالموشن جرافيك", tr: "Hareketli grafiklerle tarihçe filmi" } },
+    { id: "v40", cat: "food", title: { en: "Kamona", ar: "كمنة" }, sub: { en: "A grill dinner", ar: "عشا مشويات", tr: "Izgara akşam yemeği" } },
+    { id: "v21", cat: "realestate", title: { en: "Q Bay", ar: "Q Bay" }, sub: { en: "North Coast chalets", ar: "شاليهات في الساحل الشمالي", tr: "Kuzey Sahili'nde yazlık evler" } },
+    { id: "v13", cat: "food", title: { en: "Retro", ar: "Retro" }, sub: { en: "Match day ad", ar: "إعلان يوم الماتش", tr: "Maç günü reklamı" } },
+    { id: "v37", cat: "food", title: { en: "Triple Seven", ar: "Triple Seven" }, sub: { en: "Iced latte break", ar: "بريك آيس لاتيه", tr: "Buzlu latte molası" } },
+    { id: "v23", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "Grand opening", ar: "الافتتاح الكبير", tr: "Büyük açılış" } },
+    { id: "v65", cat: "fashion", title: { en: "SWAG", ar: "SWAG" }, sub: { en: "Sweater and sweatpants look", ar: "لوك السويتر والبنطلون", tr: "Kazak ve eşofman altı kombini" } },
+    { id: "v66", cat: "fashion", title: { en: "SWAG", ar: "SWAG" }, sub: { en: "Studio film in purple light", ar: "فيديو استوديو بإضاءة بنفسجي", tr: "Mor ışıkta stüdyo filmi" } },
+    { id: "v67", cat: "fashion", title: { en: "SWAG", ar: "SWAG" }, sub: { en: "One look after another", ar: "لوك ورا لوك", tr: "Art arda kombinler" } },
+    { id: "v68", cat: "fashion", title: { en: "SWAG", ar: "SWAG" }, sub: { en: "Launch teaser", ar: "تيزر الإطلاق", tr: "Lansman tanıtımı" } },
+    { id: "v36", cat: "food", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "Sushi, step by step", ar: "السوشي خطوة بخطوة", tr: "Adım adım suşi" } },
+    { id: "v20", cat: "realestate", title: { en: "Porto Alamein", ar: "بورتو علمين" }, sub: { en: "Project ad", ar: "إعلان المشروع", tr: "Proje reklamı" } },
+    { id: "v7", cat: "food", title: { en: "Hossni", ar: "حسني" }, sub: { en: "Charcoal grills", ar: "مشويات على الفحم", tr: "Kömürde ızgaralar" } },
+    { id: "v24", cat: "food", title: { en: "Kcal's", ar: "Kcal's" }, sub: { en: "Burger film", ar: "فيديو البرجر", tr: "Burger filmi" } },
+    { id: "v29", cat: "food", title: { en: "Takhyal", ar: "Takhyal" }, sub: { en: "Specialty coffee", ar: "قهوة مختصة", tr: "Nitelikli kahve" } },
+    { id: "v15", cat: "food", title: { en: "Retro", ar: "Retro" }, sub: { en: "Our happy place", ar: "إعلان البرجر", tr: "Burger reklamı" } },
+    { id: "v31", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "Lunch in the park", ar: "غدا في البارك", tr: "Parkta öğle yemeği" } },
+    { id: "v18", cat: "realestate", title: { en: "North Coast", ar: "الساحل الشمالي", tr: "Kuzey Sahili" }, sub: { en: "Project ad near New Alamein", ar: "إعلان مشروع قريب من العلمين", tr: "Yeni Alameyn yakınında proje reklamı" } },
+    { id: "v8", cat: "food", title: { en: "Hossni", ar: "حسني" }, sub: { en: "Clay pot with meat", ar: "طاجن باللحمة", tr: "Etli güveç" } },
+    { id: "v42", cat: "food", title: { en: "Kamona", ar: "كمنة" }, sub: { en: "Dinner for two", ar: "عشا مع الصحاب", tr: "İki kişilik akşam yemeği" } },
+    { id: "v38", cat: "food", title: { en: "Triple Seven", ar: "Triple Seven" }, sub: { en: "Summer essentials", ar: "مشروبات الصيف", tr: "Yaz içecekleri" } },
+    { id: "v2", cat: "gym", title: { en: "Gym workout", ar: "تمرين في الجيم", tr: "Spor salonunda antrenman" }, sub: { en: "One more rep", ar: "عدة كمان", tr: "Bir tekrar daha" } },
+    { id: "v27", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "Billboard campaign", ar: "حملة إعلانات الطرق", tr: "Açık hava reklam kampanyası" } },
+    { id: "v12", cat: "food", title: { en: "Retro", ar: "Retro" }, sub: { en: "Lemon chicken", ar: "تشيكن ليمون", tr: "Limonlu tavuk" } },
+    { id: "v17", cat: "realestate", title: { en: "Beachfront resort", ar: "منتجع على البحر", tr: "Denize sıfır tatil köyü" }, sub: { en: "Two-presenter ad", ar: "إعلان بمقدمين اتنين", tr: "İki sunuculu reklam" } },
+    { id: "v26", cat: "food", title: { en: "Pamo", ar: "Pamo" }, sub: { en: "Lunch at Pamo", ar: "غدا في Pamo", tr: "Pamo'da öğle yemeği" } },
+    { id: "v6", cat: "food", title: { en: "Hossni", ar: "حسني" }, sub: { en: "Baked pasta", ar: "طاجن مكرونة", tr: "Fırında makarna" } },
+    { id: "v11", cat: "food", title: { en: "Retro", ar: "Retro" }, sub: { en: "Pizza ad", ar: "إعلان البيتزا", tr: "Pizza reklamı" } },
+    { id: "v30", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "Opening night concert", ar: "حفلة ليلة الافتتاح", tr: "Açılış gecesi konseri" } },
+    { id: "v41", cat: "food", title: { en: "Kamona", ar: "كمنة" }, sub: { en: "The full table", ar: "السفرة كاملة", tr: "Dolu dolu bir sofra" } },
+    { id: "v19", cat: "realestate", title: { en: "Smouha", ar: "سموحة" }, sub: { en: "Talking-head ad", ar: "إعلان بمتحدث", tr: "Kameraya konuşmalı reklam" } },
     { id: "v33", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "Dopamine", ar: "Dopamine" } },
-    { id: "v9", cat: "food", title: { en: "Retro", ar: "Retro" }, sub: { en: "Hot chocolate season", ar: "موسم الهوت شوكليت" } },
-    { id: "v4", cat: "food", title: { en: "Hossni", ar: "حسني" }, sub: { en: "Meat over rice", ar: "لحمة على الرز" } },
+    { id: "v9", cat: "food", title: { en: "Retro", ar: "Retro" }, sub: { en: "Hot chocolate season", ar: "موسم الهوت شوكليت", tr: "Sıcak çikolata mevsimi" } },
+    { id: "v4", cat: "food", title: { en: "Hossni", ar: "حسني" }, sub: { en: "Meat over rice", ar: "لحمة على الرز", tr: "Pilav üstü et" } },
     { id: "v25", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "Out of office", ar: "Out of office" } },
-    { id: "v16", cat: "food", title: { en: "Retro", ar: "Retro" }, sub: { en: "Pizza, step by step", ar: "البيتزا خطوة بخطوة" } },
-    { id: "v61", cat: "realestate", title: { en: "Property shots", ar: "لقطات من مشاريع" }, sub: { en: "Interiors and exteriors", ar: "تصوير داخلي وخارجي" } },
-    { id: "v39", cat: "food", title: { en: "Triple Seven", ar: "Triple Seven" }, sub: { en: "Ice latte", ar: "آيس لاتيه" } },
-    { id: "v32", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "An evening out", ar: "سهرة في البارك" } },
-    { id: "v5", cat: "food", title: { en: "Hossni", ar: "حسني" }, sub: { en: "From the kitchen", ar: "من المطبخ" } },
-    { id: "v14", cat: "food", title: { en: "Retro", ar: "Retro" }, sub: { en: "Student discount ad", ar: "إعلان خصم الطلبة" } },
-    { id: "v35", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "Sunset visit", ar: "زيارة وقت الغروب" } },
-    { id: "v34", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "Logo reveal", ar: "ظهور اللوجو" } }
+    { id: "v16", cat: "food", title: { en: "Retro", ar: "Retro" }, sub: { en: "Pizza, step by step", ar: "البيتزا خطوة بخطوة", tr: "Adım adım pizza" } },
+    { id: "v61", cat: "realestate", title: { en: "Property shots", ar: "لقطات من مشاريع", tr: "Emlak çekimleri" }, sub: { en: "Interiors and exteriors", ar: "تصوير داخلي وخارجي", tr: "İç ve dış mekânlar" } },
+    { id: "v39", cat: "food", title: { en: "Triple Seven", ar: "Triple Seven" }, sub: { en: "Ice latte", ar: "آيس لاتيه", tr: "Buzlu latte" } },
+    { id: "v32", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "An evening out", ar: "سهرة في البارك", tr: "Parkta bir akşam" } },
+    { id: "v5", cat: "food", title: { en: "Hossni", ar: "حسني" }, sub: { en: "From the kitchen", ar: "من المطبخ", tr: "Mutfaktan" } },
+    { id: "v14", cat: "food", title: { en: "Retro", ar: "Retro" }, sub: { en: "Student discount ad", ar: "إعلان خصم الطلبة", tr: "Öğrenci indirimi reklamı" } },
+    { id: "v35", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "Sunset visit", ar: "زيارة وقت الغروب", tr: "Gün batımında ziyaret" } },
+    { id: "v34", cat: "places", title: { en: "Rubix Park", ar: "Rubix Park" }, sub: { en: "Logo reveal", ar: "ظهور اللوجو", tr: "Logo animasyonu" } }
   ],
 
   cats: {
-    realestate: { en: "Real estate", ar: "عقارات" },
-    hotels:     { en: "Hotels", ar: "فنادق" },
-    food:       { en: "Restaurants & cafés", ar: "مطاعم وكافيهات" },
-    fashion:    { en: "Fashion", ar: "ملابس" },
-    fabrics:    { en: "Fabrics", ar: "أقمشة" },
-    perfume:    { en: "Perfume", ar: "برفيوم" },
-    gym:        { en: "Gyms", ar: "جيم" },
-    places:     { en: "Leisure venues", ar: "أماكن ترفيه" },
-    industry:   { en: "Industry", ar: "مصانع" }
+    realestate: { en: "Real estate", ar: "عقارات", tr: "Emlak" },
+    hotels:     { en: "Hotels", ar: "فنادق", tr: "Oteller" },
+    food:       { en: "Restaurants & cafés", ar: "مطاعم وكافيهات", tr: "Restoran ve kafeler" },
+    fashion:    { en: "Fashion", ar: "ملابس", tr: "Giyim" },
+    fabrics:    { en: "Fabrics", ar: "أقمشة", tr: "Kumaş" },
+    perfume:    { en: "Perfume", ar: "برفيوم", tr: "Parfüm" },
+    gym:        { en: "Gyms", ar: "جيم", tr: "Spor salonları" },
+    places:     { en: "Leisure venues", ar: "أماكن ترفيه", tr: "Eğlence mekânları" },
+    industry:   { en: "Industry", ar: "مصانع", tr: "Sanayi" }
   },
 
   text: {
     en: {
       name: "Ahmed Elabd",
       nav: { featured: "Featured", voice: "Voice", work: "Work", workshop: "Workshop", learn: "Learn", services: "Services", faq: "FAQ", contact: "Contact" },
-      other: "عربي",
+      language: "Language",
       roles: ["Videographer", "Video editor", "Voice-over artist"],
       kicker: "Filming, editing, voice and ads",
       intro: "I film it, cut it, voice it and run the ads behind it. Six years marketing for real-estate brokers and developers in Egypt, plus work for restaurants, fabric and perfume brands, gyms and hotels.",
@@ -207,7 +208,7 @@ window.SITE = {
     ar: {
       name: "أحمد العبد",
       nav: { featured: "مختارات", voice: "التعليق الصوتي", work: "الأعمال", workshop: "الورك شوب", learn: "اتعلّم", services: "الخدمات", faq: "الأسئلة", contact: "تواصل" },
-      other: "English",
+      language: "اللغة",
       roles: ["مصور فيديو", "مونتير", "معلق صوتي"],
       kicker: "تصوير ومونتاج وصوت وإعلانات",
       intro: "بصوّر الفيديو، وبمنتجه، وبسجّل صوته، وبدير إعلاناته. 6 سنين خبرة في التسويق لشركات البروكر والتطوير العقاري في مصر، وشغل مع مطاعم وكافيهات وبراندات أقمشة وبرفيوم وجيمات وفنادق.",
@@ -289,6 +290,92 @@ window.SITE = {
       types: ["تصوير", "مونتاج", "صناعة محتوى", "ميديا باينج", "تعليق صوتي", "مشروع كامل"],
       msg: ["أهلًا أحمد، أنا", "نوع المشروع:", "التفاصيل:"],
       close: "إغلاق", menu: "القائمة", foot: "مصور فيديو ومونتير"
+    },
+    tr: {
+      name: "Ahmed Elabd",
+      nav: { featured: "Seçmeler", voice: "Seslendirme", work: "İşler", workshop: "Atölye", learn: "Öğren", services: "Hizmetler", faq: "SSS", contact: "İletişim" },
+      language: "Dil",
+      roles: ["Videograf", "Video editörü", "Seslendirme sanatçısı"],
+      kicker: "Çekim, kurgu, seslendirme ve reklam",
+      intro: "Videoyu çekiyor, kurguluyor, seslendiriyor ve reklamlarını yönetiyorum. Mısır'da emlak danışmanlık ve geliştirme şirketleri için altı yıllık pazarlama deneyimim var. Restoranlar, kumaş ve parfüm markaları, spor salonları ve otellerle de çalıştım.",
+      start: "WhatsApp'tan yazın", see: "İşlere göz atın",
+      reel: "Showreel", reelPh: "Showreel buraya gelecek",
+      stats: [["6", "yıl emlak pazarlaması"], ["9", "farklı sektör"], ["5", "beceri, tek kişi"], ["Aynı gün", "en hızlı teslimat"]],
+      sectors: "Çalıştığım sektörler", clients: "Müşteriler",
+      featuredH: "Seçilmiş projeler",
+      featuredP: "Mısır'ın Kuzey Sahili'nde konut projeleri, bir giyim markasının lansmanı, Kahire'de bir ızgara restoranı ve bir çelik fabrikası.",
+      featuredItems: {
+        realestate: ["Emlak danışmanları ve geliştiriciler", "En iyi bildiğim alan. Mısır'da emlak danışmanlık ve geliştirme şirketleri için altı yıl pazarlama yaptım."],
+        fashion: ["SWAG", "Bir giyim markası için stüdyo filmleri: kesim, baskılar ve kumaş yakından."],
+        industry: ["El Ola Steel Group", "Fabrikanın içinden bir film: makineler, çelik ve onları çalıştıran insanlar."],
+        food: ["Hossni Restoran", "Ateş, tepsiler ve güveçler. Kokusunu alacak kadar yakından çekildi."]
+      },
+      photoTag: "Fotoğraf", openPhoto: "Fotoğrafı aç", watch: "Videoyu izle", videoPh: "Proje videosu buraya gelecek",
+      voiceH: "Hikâyeye yakışan bir ses",
+      voiceP: "Seslendirmeyi de kendim yapıyorum. Böylece ses ve kurgu en baştan birbirine uyuyor.",
+      voiceItems: { documentary: ["Belgesel", "Uzun bir hikâyeyi taşıyan sakin ve dengeli bir anlatım."], ad: ["Reklam", "Hızlı ve sıcak. Teklif net bir şekilde anlaşılıyor."], news: ["Haber", "Dengeli tempo, net sözler, süssüz anlatım."] },
+      play: "Oynat", pause: "Duraklat", voicePh: "Örnek buraya gelecek",
+      rawH: "Ham görüntüden bitmiş videoya",
+      rawP: "Aynı çekimler: kameradan çıktığı gibi ve kurgudan sonra.", film: "Filmin tamamını izle",
+      before: "Önce", after: "Sonra",
+      workH: "Tüm işler", workP: "Bir sektör seçin, izlemek için videoya dokunun.", all: "Tümü", more: "Daha fazla göster",
+      ws: {
+        kick: "Atölye: Mobile Videography", join: "Atölyeye katılın",
+        h: "Telefonunuzla video çekmeyi öğrenin",
+        p: "Elindeki telefonla daha iyi video çekmek isteyen herkes için uygulamalı bir başlangıç.",
+        items: [
+          ["Çekimin temelleri", "Telefonu ayarlama, kadrajı kurma ve görüntüyü sabit tutma."],
+          ["Kamera hareketleri", "Temel hareketler ve hangisinin ne zaman işe yaradığı."],
+          ["Işık", "Farklı ışık tarzları ve her ışığın nereye konacağı."]
+        ],
+        priceL: "Atölye ücreti", cur: "EGP",
+        bookH: "Yerinizi ayırtın", book: "WhatsApp'tan yer ayırtın",
+        payH: "Ya da InstaPay ile ödeyin", payP: "Bu cep telefonu numarasına havale yapın. Numara bir banka hesabına bağlı.",
+        copy: "Numarayı kopyala", copied: "Kopyalandı",
+        sent: "Sonra dekontu WhatsApp'tan bana gönderin",
+        msgBook: "Merhaba Ahmed, Mobile Videography atölyesinde yer ayırtmak istiyorum.",
+        msgPaid: "Merhaba Ahmed, Mobile Videography atölyesinin ücretini InstaPay ile ödedim. Dekont ekte:"
+      },
+      learn: {
+        h: "Reklamınızı kendiniz yapın",
+        p: "İçerik hesabımda kendi ürününüz için nasıl reklam çekip yazacağınızı Arapça anlatıyorum.",
+        follow: "Takip et:",
+        items: {
+          shots: ["Her ürün için 30 çekim", "Ücretsiz Arapça PDF. Telefonunuzla, ekipmansız yapabileceğiniz çekimler.", "PDF'i aç"],
+          hooks: ["Reklamınızı açacak 20 cümle", "Ücretsiz Arapça PDF. Boşluğu ürününüzle doldurun ve ilk sahneyi çekin.", "PDF'i aç"],
+          director: ["Reklam Yönetmeni", "Claude için hazır bir beceri, Arapça. Ürün fotoğrafını gönderin, çekime hazır bir reklam alın.", "Nasıl çalıştığını görün"]
+        }
+      },
+      igContent: "İpuçları ve dersler",
+      aboutH: "Çekimden reklama kadar tek kişi",
+      aboutP: "Ben Ahmed Elabd. Mısır'da videograf, video editörü, içerik üreticisi, medya satın alma uzmanı ve seslendirme sanatçısıyım. Reklamları da ben yönettiğim için çekerken ve kurgularken yalnızca görüntüyü değil, izleyecek müşteriyi de düşünüyorum.",
+      deliveryH: "Teslim süresi",
+      delivery: [["Aynı gün", "Hızlı projeler", 20], ["3 gün", "Standart projeler", 60], ["5 gün", "Büyük projeler", 100]],
+      cv: "Özgeçmişimi indirin (PDF)", cert: "Sertifika: Digital Marketing Camp, Iromi Elite, A+ derece",
+      services: [
+        ["Çekim", "Emlak, otel, yemek ve ürün çekimleri."],
+        ["Kurgu", "Kesim, tempo ve ses. Paylaşıma hazır."],
+        ["İçerik üretimi", "Markanıza ve kitlenize uygun fikirler ve senaryolar."],
+        ["Medya satın alma", "Videolarınızın ücretli reklamlarını kurma ve yönetme."],
+        ["Seslendirme", "Belgesel, reklam ve haber seslendirmesi."]
+      ],
+      processH: "Nasıl çalışıyoruz",
+      process: [["Brief", "Hedefi, kitleyi ve tarihi anlatırsınız."], ["Çekim", "Fikirde anlaşırız, sonra çekerim ya da görüntülerinizi alırım."], ["Kurgu", "Kesim, ses ve gerekiyorsa seslendirme."], ["Teslim", "Paylaşıma veya reklama hazır son videoyu alırsınız."]],
+      faqH: "Sık sorulan sorular",
+      faq: [
+        ["Bir video ne kadar sürer?", "Projeye bağlı: aynı gün ya da 3 gün içinde. Büyük projeler 5 gün sürer."],
+        ["Aynı projeyi hem çekip hem kurgulayabilir misiniz?", "Evet. Çekim, kurgu, seslendirme ve reklam yönetiminin hepsini ya da yalnızca ihtiyacınız olan kısmı yapabilirim."],
+        ["Hangi sektörlerde çalıştınız?", "Çoğunlukla emlakta, danışmanlık ve geliştirme şirketleriyle. Ayrıca restoran, kafe, giyim, kumaş, parfüm, spor salonu, otel, eğlence mekânı ve sanayi."],
+        ["Ne tür seslendirmeler yapıyorsunuz?", "Belgesel, reklam ve haber."],
+        ["Fiyatı ne kadar?", "Projeye göre değişir. Ayrıntıları WhatsApp'tan gönderin, size fiyatı yazayım."]
+      ],
+      contactH: "Çekilecek bir videonuz mu var?",
+      contactP: "Ne için olduğunu ve ne zaman gerektiğini yazın.",
+      wa: "WhatsApp'tan yazın", igMain: "Instagram hesabım",
+      f: { name: "Adınız", type: "Proje türü", brief: "Proje ayrıntıları", hint: "Video ne için ve ne zaman gerekiyor?", send: "WhatsApp'tan gönder", note: "WhatsApp, mesajınız yazılmış olarak açılır. Gönder'e siz basarsınız." },
+      types: ["Çekim", "Kurgu", "İçerik üretimi", "Medya satın alma", "Seslendirme", "Projenin tamamı"],
+      msg: ["Merhaba Ahmed, ben", "Proje türü:", "Ayrıntılar:"],
+      close: "Kapat", menu: "Menü", foot: "Videograf ve video editörü"
     }
   }
 };

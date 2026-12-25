@@ -33,7 +33,10 @@ $('#tiles').innerHTML = [
 ].map(([i, x, y, s, r, f, [a, b, c]], n) => `<div class="tile" style="left:${x}%;top:${y}%;--s:clamp(${s * .5}px,${s / 12}vw,${s}px);--r:${r}deg;--f:${f}px;--a:${a};--b:${b};--c:${c};--d:-${n * 1.300}s">${svg(I[i])}</div>`).join('');
 
 const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch {} } };
-let lang = store.get('lang') || (location.hash === '#ar' || (navigator.language || '').startsWith('ar') ? 'ar' : 'en');
+// اللغة: من آخر الرابط (#tr) أو آخر اختيار للزائر أو لغة المتصفح
+const LANGS = { en: 'English', ar: 'العربية', tr: 'Türkçe' };
+let lang = [location.hash.slice(1), store.get('lang'), (navigator.language || '').slice(0, 2)].find(l => Object.hasOwn(LANGS, l)) || 'en';
+const tx = o => o[lang] ?? o.en;
 let cat = 'all', T, videos = [], limit = 12;
 const clipOf = id => ({ video: `media/${id}.mp4`, poster: `media/${id}.jpg` });
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -66,8 +69,8 @@ function paintAudio() {
 
 function grid() {
   const count = k => S.work.filter(w => k === 'all' || w.cat === k).length, list = S.work.filter(w => cat === 'all' || w.cat === cat);
-  $('#chips').innerHTML = ['all', ...Object.keys(S.cats).filter(count)].map(k => `<button data-c="${k}" aria-pressed="${k === cat}">${esc(k === 'all' ? T.all : S.cats[k][lang])} <span>${count(k)}</span></button>`).join('');
-  $('#grid').innerHTML = list.slice(0, limit).map(w => `<article class="card">${media(clipOf(w.id), '', w.cat, '3/4')}<h3>${esc(w.title[lang])}</h3><p>${esc(w.sub[lang])}</p></article>`).join('');
+  $('#chips').innerHTML = ['all', ...Object.keys(S.cats).filter(count)].map(k => `<button data-c="${k}" aria-pressed="${k === cat}">${esc(k === 'all' ? T.all : tx(S.cats[k]))} <span>${count(k)}</span></button>`).join('');
+  $('#grid').innerHTML = list.slice(0, limit).map(w => `<article class="card">${media(clipOf(w.id), '', w.cat, '3/4')}<h3>${esc(tx(w.title))}</h3><p>${esc(tx(w.sub))}</p></article>`).join('');
   $('#more').hidden = list.length <= limit;
 }
 
@@ -83,23 +86,23 @@ function render() {
   document.title = T.name;
   $$('[data-t]').forEach(e => e.textContent = e.dataset.t.split('.').reduce((o, k) => o[k], T));
   $$('[data-wa]').forEach(e => { e.href = wa(); e.target = '_blank'; e.rel = 'noopener'; });
-  $('#lang').textContent = T.other; $('#lang').lang = lang === 'ar' ? 'en' : 'ar';
+  $('#lang').value = lang; $('#lang').setAttribute('aria-label', T.language);
   $('#menu').setAttribute('aria-label', T.menu); $('#x').setAttribute('aria-label', T.close);
   $('#roles').innerHTML = T.roles.map(r => `<li>${esc(r)}</li>`).join('');
   $('#reel').innerHTML = S.showreel.video ? loop(S.showreel.video, S.showreel.poster, '16/9') : media({}, T.reelPh, 'play');
   $('#stats').innerHTML = T.stats.map(([a, b]) => `<div><dt>${esc(b)}</dt><dd>${esc(a)}</dd></div>`).join('');
-  $('#sectors').innerHTML = `<p>${esc(T.sectors)}</p><ul>${Object.values(S.cats).map(c => `<li>${esc(c[lang])}</li>`).join('')}</ul>` + (S.clients.length ? `<p>${esc(T.clients)}</p><ul>${S.clients.map(c => `<li>${esc(c[lang])}</li>`).join('')}</ul>` : '');
+  $('#sectors').innerHTML = `<p>${esc(T.sectors)}</p><ul>${Object.values(S.cats).map(c => `<li>${esc(tx(c))}</li>`).join('')}</ul>` + (S.clients.length ? `<p>${esc(T.clients)}</p><ul>${S.clients.map(c => `<li>${esc(tx(c))}</li>`).join('')}</ul>` : '');
 
-  $('#feat').innerHTML = S.featured.map(f => { const [a, b] = T.featuredItems[f.cat], one = f.items.length === 1; return `<article class="fi"><div class="strip">${f.items.map(id => media(clipOf(id), '', f.cat, one ? '16/9' : '9/16')).join('')}</div><div><small>${esc(S.cats[f.cat][lang])}</small><h3>${esc(a)}</h3><p>${esc(b)}</p></div></article>`; }).join('');
+  $('#feat').innerHTML = S.featured.map(f => { const [a, b] = T.featuredItems[f.cat], one = f.items.length === 1; return `<article class="fi"><div class="strip">${f.items.map(id => media(clipOf(id), '', f.cat, one ? '16/9' : '9/16')).join('')}</div><div><small>${esc(tx(S.cats[f.cat]))}</small><h3>${esc(a)}</h3><p>${esc(b)}</p></div></article>`; }).join('');
 
-  $('#photos').innerHTML = S.photos.map(s => `<article class="shoot"><small>${esc(T.photoTag)}</small><h3>${esc(s.title[lang])}</h3><p>${esc(s.sub[lang])}</p><div class="slides" dir="ltr">${s.items.map((src, i) => `<button data-photo="${esc(src)}" aria-label="${esc(T.openPhoto)} ${i + 1}"><img src="${esc(src)}" alt="${esc(s.title[lang])} ${i + 1}" width="1080" height="1350" loading="lazy"></button>`).join('')}</div></article>`).join('');
+  $('#photos').innerHTML = S.photos.map(s => `<article class="shoot"><small>${esc(T.photoTag)}</small><h3>${esc(tx(s.title))}</h3><p>${esc(tx(s.sub))}</p><div class="slides" dir="ltr">${s.items.map((src, i) => `<button data-photo="${esc(src)}" aria-label="${esc(T.openPhoto)} ${i + 1}"><img src="${esc(src)}" alt="${esc(tx(s.title))} ${i + 1}" width="1080" height="1350" loading="lazy"></button>`).join('')}</div></article>`).join('');
 
   $('#voices').innerHTML = Object.keys(S.voice).filter(k => S.voice[k] || show).map(k => { const [a, b] = T.voiceItems[k], v = S.voice[k]; return `<div class="v" data-k="${k}">${v ? '<button></button>' : `<i>${svg(I.mic)}</i>`}<div><h3>${esc(a)}</h3><p>${esc(b)}</p></div><div class="wave">${Array.from({ length: 90 }, (_, i) => `<b style="--h:${v ? v.peaks[i] : shape[k](i).toFixed(0)}%"></b>`).join('')}${v ? '' : `<span>${esc(T.voicePh)}</span>`}</div></div>`; }).join('');
   paintAudio();
 
   $('#ba').innerHTML = S.raw.map(r => {
     const side = (src, label) => `<figure>${loop(src, src.replace('.mp4', '.jpg'), r.ratio)}<figcaption>${esc(label)}</figcaption></figure>`;
-    return `<article><h3>${esc(r.title[lang])}</h3><p>${esc(r.sub[lang])}</p><div class="pair${r.ratio === '16/9' ? ' wide' : ''}">${side(r.before, T.before)}${svg(I.arrow)}${side(r.after, T.after)}</div>${r.film ? `<p class="full"><button class="btn line" data-v="${videos.push(r.film) - 1}">${svg(I.play)}${esc(T.film)}</button></p>` : ''}</article>`;
+    return `<article><h3>${esc(tx(r.title))}</h3><p>${esc(tx(r.sub))}</p><div class="pair${r.ratio === '16/9' ? ' wide' : ''}">${side(r.before, T.before)}${svg(I.arrow)}${side(r.after, T.after)}</div>${r.film ? `<p class="full"><button class="btn line" data-v="${videos.push(r.film) - 1}">${svg(I.play)}${esc(T.film)}</button></p>` : ''}</article>`;
   }).join('');
   $('#raw').hidden = !S.raw.length;
   grid(); $('#more').textContent = T.more;
@@ -107,8 +110,8 @@ function render() {
   $('#workshop').hidden = $('#wsjoin').hidden = !S.workshop;
   if (S.workshop) {
     $('#wsitems').innerHTML = T.ws.items.map(([a, b], i) => `<li><svg viewBox="0 0 200 150" aria-hidden="true">${D[i]}</svg><h3>${esc(a)}</h3><p>${esc(b)}</p></li>`).join('');
-    const n = S.workshop.price.toLocaleString('en-US');
-    $('#wsprice').textContent = lang === 'ar' ? `${n} ${T.ws.cur}` : `${T.ws.cur} ${n}`;
+    const n = S.workshop.price.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US');
+    $('#wsprice').textContent = lang === 'en' ? `${T.ws.cur} ${n}` : `${n} ${T.ws.cur}`;
     $('#wsjoin').innerHTML = `<span>${esc(T.ws.join)}</span><span class="cost">${esc($('#wsprice').textContent)}</span>`;
     $('#wsnum').textContent = S.workshop.instapay; $('#wscopy').textContent = T.ws.copy;
     $('#wsbook').href = wa(T.ws.msgBook); $('#wspaid').href = wa(T.ws.msgPaid);
@@ -140,11 +143,16 @@ function render() {
   link();
 }
 
+$('#lang').innerHTML = Object.entries(LANGS).map(([k, v]) => `<option value="${k}" lang="${k}">${v}</option>`).join('');
 let draft; try { draft = JSON.parse(sessionStorage.getItem('draft')) } catch {}
 render();
 if (draft) { $('#fname').value = draft[0]; $('#ftype').selectedIndex = draft[1]; $('#fbrief').value = draft[2]; link(); }
 
-$('#lang').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; store.set('lang', lang); render(); watch(); });
+$('#lang').addEventListener('change', e => {
+  lang = e.target.value; store.set('lang', lang);
+  if (Object.hasOwn(LANGS, location.hash.slice(1))) history.replaceState(null, '', location.pathname + location.search);
+  render(); watch();
+});
 const menu = o => { $('#nav').classList.toggle('open', o); $('#menu').setAttribute('aria-expanded', o); };
 $('#menu').addEventListener('click', () => menu(!$('#nav').classList.contains('open')));
 $('#nav').addEventListener('click', () => menu(false));
