@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='202612262031',TEST=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const VERSION='202612262044',TEST=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('kx.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('kx.'+k,JSON.stringify(v))}catch{}},wipe(){try{Object.keys(localStorage).filter(k=>k.startsWith('kx.')).forEach(k=>localStorage.removeItem(k))}catch{}}};
 let act=store.get('act'),D=store.get('leads'),P=store.get('pack'),over=store.get('posts',{}),off=false,busy=false,lastSync=0,locked=store.get('locked');
@@ -167,7 +167,7 @@ const post=id=>posts().find(p=>p.id===id);
 function report(id,c){const p=post(id);over[id]={id,status:p.status,doneAt:p.doneAt||0,link:p.link||'',tracked:!!p.tracked,reactions:p.reactions||0,comments:p.comments||0,leads:p.leads||0,...c,updatedAt:Date.now()};store.set('posts',over);store.set('unsent',true);render();sync()}
 const A={
 async bell(e){e.disabled=true;if(await Notification.requestPermission()!=='granted'){render();throw Error('الإشعارات مااتفعلتش. وافق عليها لما الموبايل يسألك')}
- try{await subscribe(1);toast('اتفعلت. هيوصلك إشعار تجربة حالًا')}catch(x){throw Error(/[\u0600-\u06ff]/.test(x.message)?x.message:'الإشعارات مااشتغلتش على المتصفح ده. جرب من Chrome أو من التطبيق المثبت')}finally{render()}},
+ try{await subscribe(1);toast('اتفعلت. هيوصلك إشعار تجربة خلال نص دقيقة')}catch(x){throw Error(/[\u0600-\u06ff]/.test(x.message)?x.message:'الإشعارات مااشتغلتش على المتصفح ده. جرب من Chrome أو من التطبيق المثبت')}finally{render()}},
 sync:()=>sync(1),more(){shown+=80;keep()},st(e){flt.st=e.dataset.v;shown=60;render()},frep(e){flt.rep=e.dataset.v;flt.st=''},
 setst(e){const x=lead(form.id),v=e.dataset.v;form.set.status=v;if(v===x.status)delete form.set.status;if(closed(v)){if(x.next)form.set.next='';else delete form.set.next}else if(form.set.next==='')delete form.set.next;keep()},
 setnext(e){form.set.next=e.dataset.v;if(e.dataset.v===lead(form.id).next)delete form.set.next;keep()},
