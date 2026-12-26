@@ -51,6 +51,6 @@ body.out header,body.out nav{display:none}
  body{display:grid;grid-template:auto 1fr/210px minmax(0,1fr)}body.out{display:block}
  header{grid-column:1/-1}nav{position:sticky;inset:auto;top:57px;height:calc(100dvh - 57px);flex-direction:column;background:var(--side);border:0;padding:14px 10px;gap:3px}
  nav a{flex:none;display:flex;gap:11px;align-items:center;text-align:start;font-size:15.5px;color:#dbe5f0;padding:10px 12px;border-radius:8px}nav svg{margin:0}nav a:hover{background:#0d355f}nav a.on{background:var(--cream);color:var(--ink)}nav i{position:static;margin-inline-start:auto}
- main{width:100%;padding:26px 28px 60px;margin:0}.bar{bottom:0}#toast{bottom:24px}
+ main{width:100%;padding:26px 28px 60px;margin:0}body.out main{margin:0 auto}.bar{bottom:0}#toast{bottom:24px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

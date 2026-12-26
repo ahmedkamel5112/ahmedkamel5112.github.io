@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='202612262012',TEST=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const VERSION='202612262022',TEST=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('kx.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('kx.'+k,JSON.stringify(v))}catch{}},wipe(){try{Object.keys(localStorage).filter(k=>k.startsWith('kx.')).forEach(k=>localStorage.removeItem(k))}catch{}}};
 let act=store.get('act'),D=store.get('leads'),P=store.get('pack'),over=store.get('posts',{}),off=false,busy=false,lastSync=0,locked=store.get('locked');
