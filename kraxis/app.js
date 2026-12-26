@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='202612262022',TEST=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const VERSION='202612262031',TEST=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('kx.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('kx.'+k,JSON.stringify(v))}catch{}},wipe(){try{Object.keys(localStorage).filter(k=>k.startsWith('kx.')).forEach(k=>localStorage.removeItem(k))}catch{}}};
 let act=store.get('act'),D=store.get('leads'),P=store.get('pack'),over=store.get('posts',{}),off=false,busy=false,lastSync=0,locked=store.get('locked');
@@ -39,17 +39,34 @@ async function api(op,q={},tries=2){
  if(j.error==='busy'){if(tries>0){await new Promise(f=>setTimeout(f,2500));return api(op,q,tries-1)}throw Error('الشيت مشغول بالمزامنة. جرب كمان دقيقة')}
  if(j.error)throw Error({'not ready':'المدير لسه مابعتش بيانات للتطبيق',server:'حصلت مشكلة في السيرفر. جرب تاني','bad request':'الطلب مش مفهوم','unknown op':'السيرفر محتاج تحديث من المدير'}[j.error]||j.error);
  return j}
-async function lock(){store.wipe();store.set('locked',true);locked=true;act=D=P=null;over={};form=null;try{await caches.delete('kx-img')}catch{}render()}
+async function lock(){try{await caches.delete('kx-id');(await(await navigator.serviceWorker?.getRegistration())?.pushManager?.getSubscription())?.unsubscribe()}catch{}store.wipe();store.set('locked',true);locked=true;act=D=P=null;over={};form=null;try{await caches.delete('kx-img')}catch{}render()}
 async function sync(loud){if(!act||busy)return;busy=true;head();
  try{
   if(store.get('unsent')){await api('report',{body:JSON.stringify(Object.values(over))});store.set('unsent',false)}
   const [a,b]=await Promise.all([api('leads',{since:D?.hash}),api('pull',{since:P?.at||0})]);
   if(!a.same){D=a;store.set('leads',D)}
   if(!b.same&&b.data){P=JSON.parse(b.data);store.set('pack',P);const live=new Set((db().posts||[]).map(p=>p.id));for(const k in over)if(!live.has(k))delete over[k];store.set('posts',over)}
-  lastSync=Date.now();store.set('at',lastSync);if(loud)toast('اتحدّث')
+  lastSync=Date.now();store.set('at',lastSync);renew();if(loud)toast('اتحدّث')
  }catch(e){if(loud||!D)toast(e.message,1)}
  busy=false;head();const f=document.activeElement;if(!form&&!(f&&/INPUT|TEXTAREA|SELECT/.test(f.tagName)))render()}
 function putLead(x){D.leads=L().map(y=>y.id===x.id?x:y);if(!lead(x.id))D.leads.unshift(x);D.hash='';store.set('leads',D)}
+
+/* ---------- notifications ---------- */
+const canPush=()=>'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
+let bell=store.get('bell',false);
+async function subscribe(test){const reg=await navigator.serviceWorker.ready,k=Uint8Array.from(atob(D.vapid.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ let s=await reg.pushManager.getSubscription();
+ if(s&&store.get('vapid')!==D.vapid){await s.unsubscribe();s=null}
+ s??=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});store.set('vapid',D.vapid);
+ const c=await caches.open('kx-id'),u='https://id.kraxis.local/act',o=await c.match(u).then(r=>r&&r.json()).catch(()=>null);
+ await c.put(u,new Response(JSON.stringify({u:act.u,r:act.r,s:act.s,t:o&&o.r===act.r?o.t:0})));
+ await api('sub',{endpoint:s.endpoint,test});store.set('bell',Date.now());bell=Date.now()}
+// the address of a phone can change by itself, so it is sent again once a day
+async function renew(){if(!D?.vapid||!canPush()||Notification.permission!=='granted'||!bell||Date.now()-bell<864e5)return;try{await subscribe()}catch{}}
+function bellCard(){if(!D?.vapid||bell&&(!canPush()||Notification.permission==='granted'))return'';
+ if(!canPush())return ios&&!alone()?'<div class="note">علشان توصلك إشعارات، ثبّت التطبيق على الشاشة الرئيسية وافتحه من هناك.</div>':'';
+ if(Notification.permission==='denied')return'<div class="note">الإشعارات مقفولة لـ Kraxis من إعدادات الجهاز. افتحها من الإعدادات علشان يوصلك أي ليد جديد.</div>';
+ return`<div class="card sec"><h2>فعّل الإشعارات</h2><p class="mute">${mgr()?'يوصلك إشعار أول ما أي سيلز يضيف عميل':'يوصلك إشعار بأي ليد جديد والمتابعات، حتى والتطبيق مقفول'}</p>${btn('bell','فعّل الإشعارات','go wide')}</div>`}
 
 /* ---------- pictures ---------- */
 const pics={};let line=Promise.resolve();
@@ -72,13 +89,13 @@ async function ask(need){await engine();const r=(db().reps||[])[0];const o=JSON.
 /* ---------- screens ---------- */
 const NAV=()=>[['today','النهارده',due().length],['clients','العملاء'],['ask','طلب عميل'],['projects','المشاريع'],mgr()?['team','الفريق']:['posts','البوستات',waiting().length]];
 const route=()=>{const[a,b]=location.hash.replace(/^#\/?/,'').split('/');return[a||'today',b?decodeURIComponent(b):'']};
-function head(){if(!act)return;const[v]=route();
+function head(){if(!act)return;const[v]=route();try{const n=due().length;n?navigator.setAppBadge?.(n):navigator.clearAppBadge?.()}catch{}
  $('#top').innerHTML=`<img src="word.png" alt="Kraxis"><span class="who">${esc(D?.name||act.n)}</span><span class="sp"></span>${off?'<span class="off">مفيش نت</span>':''}<button data-a="sync">${busy?'بيتحدث…':'حدّث'}</button>`;
  $('#nav').innerHTML=NAV().map(([k,t,n])=>`<a href="#/${k}" class="${k===v||k==='clients'&&(v==='c'||v==='new')?'on':''}">${svg(k)}${t}${n?`<i>${n}</i>`:''}</a>`).join('')}
 const rowOf=(x,why)=>`<div class="li"><a href="#/c/${encodeURIComponent(x.id)}"><b>${esc(x.name||x.phone)}</b><span class="meta">${why&&x.why?`<span class="why">${esc(x.why)}</span>`:stag(x.status)}<span>${esc(x.project==='—'?'':x.project)}</span>${!why&&x.next?`<span>متابعة ${day(x.next)}</span>`:''}${mgr()?`<span>${esc(x.sales||'مش متوزع')}</span>`:''}</span></a><a class="ic" href="${tel(x.phone)}" aria-label="اتصل بـ ${esc(x.name)}">${svg('tel')}</a><a class="ic w" href="${wa(x.phone)}" target="_blank" rel="noreferrer" aria-label="واتساب ${esc(x.name)}">${svg('wa')}</a></div>`;
 const V={
 today(){const l=due().filter(x=>!flt.rep||x.sales===flt.rep),n=k=>l.filter(x=>k.includes(x.due)).length;
- return`<h1>شغل النهارده</h1><p class="mute">${l.length?`${l.length} عميل، والأهم فوق`:'مفيش حاجة مستنية'}</p>${mgr()?repPick():''}${n([1])?`<div class="note no">${n([1])} ليد جديد متأخر من غير اتصال</div>`:''}`+
+ return`<h1>شغل النهارده</h1><p class="mute">${l.length?`${l.length} عميل، والأهم فوق`:'مفيش حاجة مستنية'}</p>${bellCard()}${mgr()?repPick():''}${n([1])?`<div class="note no">${n([1])} ليد جديد متأخر من غير اتصال</div>`:''}`+
  (l.length?`<div class="list">${l.slice(0,shown).map(x=>rowOf(x,1)).join('')}</div>${more(l)}`:empty('خلصت شغل النهارده','أي متابعة معادها ييجي هتظهر هنا لوحدها.','<a class="btn" href="#/clients">كل العملاء</a>'))},
 clients(){const q=norm(flt.q),d=dig(flt.q),l=L().filter(x=>(!flt.rep||x.sales===flt.rep)&&(!flt.st||(flt.st==='-'?!x.status:x.status===flt.st))&&(!q||norm(x.name+' '+x.project+' '+x.fb).includes(q)||d.length>2&&dig(x.phone).includes(d)));
  const c={};L().filter(x=>!flt.rep||x.sales===flt.rep).forEach(x=>c[x.status]=(c[x.status]||0)+1);
@@ -122,7 +139,7 @@ posts(){const w=waiting(),dn=posts().filter(p=>p.status==='done').sort((a,b)=>b.
  (dn.length?`<h2 class="sec">اللي اتنشر</h2>${dn.map(p=>`<form class="card sec" data-f="res" data-id="${p.id}"><b>${esc(g(p.groupId).name)}</b><div class="sm mute">${esc(pr(p.projectId).name)}، ${when(p.doneAt)}</div><div class="f2 gap" style="grid-template-columns:repeat(3,1fr)">${[['reactions','تفاعل'],['comments','كومنتات'],['leads','عملاء']].map(([k,t])=>`<label>${t}<input name="${k}" inputmode="numeric" value="${p.tracked?p[k]||0:''}"></label>`).join('')}</div><button class="btn gap">سجّل النتيجة</button></form>`).join('')}`:'')},
 team(){if(!mgr())return V.today();const t=[...D.team,''].map(n=>{const l=L().filter(x=>x.sales===n);return{n,l}}).filter(x=>x.n||x.l.length);
  const c=(l,f)=>l.filter(f).length||'';
- return`<h1>الفريق</h1><p class="mute">دوس على اسم السيلز تشوف عملاءه</p><div class="card tbl"><table><tr><th>السيلز</th><th>عملاء</th><th>من غير حالة</th><th>متأخر</th><th>مهتم وزيارة</th><th>حجز</th></tr>${t.map(({n,l})=>`<tr><td><a href="#/clients" data-a="frep" data-v="${esc(n)}">${esc(n||'مش متوزع')}</a></td><td>${l.length}</td><td>${c(l,x=>!x.status)}</td><td>${c(l,x=>x.due===1||x.due===3)}</td><td>${c(l,x=>['hot','appt','visit'].includes(x.kind))}</td><td>${c(l,x=>x.kind==='booked')}</td></tr>`).join('')}</table></div>`}
+ return`<h1>الفريق</h1><p class="mute">دوس على اسم السيلز تشوف عملاءه</p><div class="card tbl"><table><tr><th>السيلز</th><th>عملاء</th><th>من غير حالة</th><th>متأخر</th><th>مهتم وزيارة</th><th>حجز</th><th>الإشعارات</th></tr>${t.map(({n,l})=>`<tr><td><a href="#/clients" data-a="frep" data-v="${esc(n)}">${esc(n||'مش متوزع')}</a></td><td>${l.length}</td><td>${c(l,x=>!x.status)}</td><td>${c(l,x=>x.due===1||x.due===3)}</td><td>${c(l,x=>['hot','appt','visit'].includes(x.kind))}</td><td>${c(l,x=>x.kind==='booked')}</td><td>${n?D.bells?.[n]?'<span class="tag ok">شغالة</span>':'<span class="tag">لسه</span>':''}</td></tr>`).join('')}</table></div>`}
 };
 const back=v=>`<a class="back" href="#/${v}">› رجوع</a>`;
 const more=l=>l.length>shown?btn('more',`اعرض كمان (${l.length-shown})`,'wide gap'):'';
@@ -149,6 +166,8 @@ const keep=()=>{const y=scrollY,o=document.querySelector('[data-hist]')?.open,h=
 const post=id=>posts().find(p=>p.id===id);
 function report(id,c){const p=post(id);over[id]={id,status:p.status,doneAt:p.doneAt||0,link:p.link||'',tracked:!!p.tracked,reactions:p.reactions||0,comments:p.comments||0,leads:p.leads||0,...c,updatedAt:Date.now()};store.set('posts',over);store.set('unsent',true);render();sync()}
 const A={
+async bell(e){e.disabled=true;if(await Notification.requestPermission()!=='granted'){render();throw Error('الإشعارات مااتفعلتش. وافق عليها لما الموبايل يسألك')}
+ try{await subscribe(1);toast('اتفعلت. هيوصلك إشعار تجربة حالًا')}catch(x){throw Error(/[\u0600-\u06ff]/.test(x.message)?x.message:'الإشعارات مااشتغلتش على المتصفح ده. جرب من Chrome أو من التطبيق المثبت')}finally{render()}},
 sync:()=>sync(1),more(){shown+=80;keep()},st(e){flt.st=e.dataset.v;shown=60;render()},frep(e){flt.rep=e.dataset.v;flt.st=''},
 setst(e){const x=lead(form.id),v=e.dataset.v;form.set.status=v;if(v===x.status)delete form.set.status;if(closed(v)){if(x.next)form.set.next='';else delete form.set.next}else if(form.set.next==='')delete form.set.next;keep()},
 setnext(e){form.set.next=e.dataset.v;if(e.dataset.v===lead(form.id).next)delete form.set.next;keep()},
@@ -193,7 +212,8 @@ document.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset?.hist||!d.
 addEventListener('hashchange',()=>{if(/KX1\./.test(location.hash))return boot();shown=60;render();scrollTo(0,0)});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installer=e;if(gated)gate()});
 addEventListener('online',()=>sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastSync>6e4)sync()});
-setInterval(()=>{if(!document.hidden)sync()},18e4);
+setInterval(()=>{if(!document.hidden&&Date.now()-lastSync>(mgr()?55e3:17e4))sync()},3e4);
+navigator.serviceWorker?.addEventListener('message',e=>{if(e.data==='sync')sync();else if(String(e.data).startsWith('open:/')){form=null;location.hash='#'+e.data.slice(5);sync()}});
 async function boot(){const a=readCode(decodeURIComponent(location.hash));if(a){history.replaceState(null,'',location.pathname);act=null;gate();$('.gate p').textContent='بيفتح حسابك…';try{await start(a);gated=!alone();render();if(!gated)sync()}catch(e){gate();$('[name=code]').value=a.code;toast(e.message,1)}return}render();sync()}
 if('serviceWorker'in navigator&&(location.protocol==='https:'||TEST)){navigator.serviceWorker.register('sw.js').catch(()=>{});let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!form)location.reload();had=true})}
 boot();
